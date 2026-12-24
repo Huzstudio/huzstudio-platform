@@ -1,0 +1,54 @@
+# Include inside an HTTPS server block on the backend host.
+# The operator provides valid DNS/certificates matching each upstream TLS name and trusted CA.
+# Never expose internal management endpoints through the public gateway.
+client_max_body_size 12m;
+location ^~ /internal/ { return 404; }
+location ~ ^/(admin-auth|admin)/v1(?:/|$) {
+    proxy_pass https://127.0.0.1:8442;
+    proxy_set_header Host api.huzstudio.com;
+    proxy_set_header X-Forwarded-For "";
+    proxy_set_header X-Forwarded-Proto "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name admin.backend.huzstudio.com;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/huzstudio/backend-ca.pem;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 12s;
+    add_header Cache-Control "no-store" always;
+}
+location ~ ^/(auth/v1|connect)(?:/|$) {
+    proxy_pass https://127.0.0.1:8441;
+    proxy_set_header Host api.huzstudio.com;
+    proxy_set_header X-Forwarded-For "";
+    proxy_set_header X-Forwarded-Proto "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name public.backend.huzstudio.com;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/huzstudio/backend-ca.pem;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 12s;
+    add_header Cache-Control "no-store" always;
+}
+location = /.well-known/openid-configuration {
+    proxy_pass https://127.0.0.1:8441;
+    proxy_set_header Host api.huzstudio.com;
+    proxy_ssl_server_name on;
+    proxy_ssl_name public.backend.huzstudio.com;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/huzstudio/backend-ca.pem;
+}
+location ^~ /locations/v1/ {
+    proxy_pass https://127.0.0.1:8440;
+    proxy_set_header Host api.huzstudio.com;
+    proxy_set_header X-Forwarded-For "";
+    proxy_set_header X-Forwarded-Proto "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name platform.backend.huzstudio.com;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/huzstudio/backend-ca.pem;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 12s;
+    add_header Cache-Control "no-store" always;
+}
+# No catch-all proxy: explicitly approve additional public protocol/API paths before exposure.
+location / { return 404; }

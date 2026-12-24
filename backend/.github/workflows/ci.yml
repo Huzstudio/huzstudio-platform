@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    name: Foundation (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+      - name: Verify deployment preflight safety
+        run: python3 -m unittest discover -s tests/deployment -v
+      - name: Verify bootstrap source inventory
+        run: python3 scripts/verify-feed.py
+      - name: Restore locked dependencies and audit
+        run: dotnet restore Huzstudio.Platform.sln --locked-mode
+      - name: Build
+        run: dotnet build Huzstudio.Platform.sln -c Release --no-restore
+      - name: Verify C# formatting
+        run: dotnet format Huzstudio.Platform.sln --verify-no-changes --no-restore
+      - name: Test package behavior
+        run: dotnet test Huzstudio.Platform.sln -c Release --no-build --no-restore --filter "TestCategory!=PostgreSQL"
+      - name: Exercise real loopback host
+        run: python3 scripts/verify-local.py
+      - name: Build and exercise container
+        if: runner.os == 'Linux'
+        run: python3 scripts/verify-docker.py
+      - name: Verify backend entrypoint preserves service configuration
+        if: runner.os == 'Linux'
+        run: python3 scripts/verify-backend-entrypoint.py
+      - name: Verify location snapshot import
+        if: runner.os == 'Linux'
+        run: python3 scripts/verify-location-import.py
+      - name: Verify persistent local lifecycle
+        if: runner.os == 'Linux'
+        run: python3 scripts/verify-persistent-local.py
+      - name: Verify identity storage isolation against PostgreSQL
+        if: runner.os == 'Linux'
+        run: python3 scripts/verify-identity.py
+
+  operations:
+    name: Local telemetry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Huzstudio.Platform.sln --locked-mode
+      - run: dotnet build Huzstudio.Platform.sln -c Release --no-restore
+      - run: docker compose -f ops/observability/compose.yml -p operations-ci up --detach
+      - name: Verify alert thresholds and stale-instance handling
+        run: |
+          docker compose -f ops/observability/compose.yml -p operations-ci exec -T telemetry /otel-lgtm/prometheus/promtool check rules /otel-lgtm/huzstudio-alerts.yml
+          docker compose -f ops/observability/compose.yml -p operations-ci cp tests/operations/alerts.test.yml telemetry:/tmp/huzstudio-alerts.test.yml
+          docker compose -f ops/observability/compose.yml -p operations-ci exec -T telemetry /otel-lgtm/prometheus/promtool test rules /tmp/huzstudio-alerts.test.yml
+      - run: python3 scripts/verify-operations.py
+      - if: always()
+        run: docker compose -f ops/observability/compose.yml -p operations-ci down --volumes
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan history and working tree
+        run: python3 scripts/scan-secrets.py
+
+  deploy:
+    name: Deploy APIs to Hetzner
+    needs: [foundation, operations, secrets]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.HETZNER_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
+      DEPLOY_PRIVATE_KEY: ${{ secrets.HETZNER_DEPLOY_PRIVATE_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.HETZNER_DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare restricted SSH identity
+        run: |
+          set -euo pipefail
+          key_file="$RUNNER_TEMP/huzstudio-deploy-key"
+          known_hosts_file="$RUNNER_TEMP/huzstudio-known-hosts"
+          printf '%s\n' "$DEPLOY_PRIVATE_KEY" > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts_file"
+          chmod 0600 "$key_file" "$known_hosts_file"
+          echo "HUZ_DEPLOY_KEY_FILE=$key_file" >> "$GITHUB_ENV"
+          echo "HUZ_KNOWN_HOSTS_FILE=$known_hosts_file" >> "$GITHUB_ENV"
+      - name: Build, transfer and health-check each Platform API
+        run: |
+          set -euo pipefail
+          for service in public admin platform; do
+            case "$service" in
+              public) project=Huzstudio.Platform.Identity.PublicApi ;;
+              admin) project=Huzstudio.Platform.Identity.AdminApi ;;
+              platform) project=Huzstudio.Platform.Api ;;
+            esac
+            image="huzstudio/$service:$GITHUB_SHA"
+            archive="$RUNNER_TEMP/$service-image.tar.gz"
+            docker build --platform linux/amd64 -f Dockerfile.backend --build-arg "PROJECT=$project" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+              --tag "$image" .
+            docker save "$image" | gzip -1 > "$archive"
+            ssh -i "$HUZ_DEPLOY_KEY_FILE" -o IdentitiesOnly=yes -o BatchMode=yes \
+              -o UserKnownHostsFile="$HUZ_KNOWN_HOSTS_FILE" \
+              "$DEPLOY_USER@$DEPLOY_HOST" "deploy-image $service $GITHUB_SHA" < "$archive"
+            rm -f "$archive"
+          done

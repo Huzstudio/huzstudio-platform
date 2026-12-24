@@ -1,0 +1,7 @@
+{
+  "sourceRepository": "https://github.com/berkayhuz/huzstudio-building-blocks",
+  "sourceCommit": "e72aea00429ac6c7061d5581ae130fcd80ffc8c2",
+  "packages": {
+    "huzstudio-turnstile-react-0.1.1.tgz": "b7fe6a5fb0720a80f1a961c244fe8e0e7d4fa133646bf6e979103dd08235788d12bf0bab54d499b97683b644a9157e075601b93be39a7877ed0e696d6ea31fe7"
+  }
+}

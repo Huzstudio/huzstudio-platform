@@ -1,0 +1,3 @@
+# Reviewed synthetic test fixture only. This is base64 of the literal synthetic-test-key-only-32-bytes,
+# never issued by a provider or used by a runtime. Retained history fingerprint; no rule/path exclusion.
+ae5d2b1e106c11b3d3004e0f0e187365efdd865a:tests/deployment/test_preflight.py:generic-api-key:45

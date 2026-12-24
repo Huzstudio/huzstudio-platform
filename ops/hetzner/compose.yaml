@@ -1,0 +1,126 @@
+name: huzstudio-backend
+x-api: &api
+  profiles: [applications]
+  restart: unless-stopped
+  read_only: true
+  tmpfs: /tmp:size=64m,noexec,nosuid
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 512m
+  cpus: 1
+  pids_limit: 256
+  stop_grace_period: 20s
+  networks: [database, services]
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=peer
+      PGDATA: /var/lib/postgresql/18/docker
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - /etc/huzstudio/postgres:/tls:ro
+      - /etc/huzstudio/postgres-password:/run/secrets/postgres-password:ro
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+    command:
+      [
+        postgres,
+        -c,
+        ssl=on,
+        -c,
+        ssl_cert_file=/tls/server.crt,
+        -c,
+        ssl_key_file=/tls/server.key,
+        -c,
+        ssl_min_protocol_version=TLSv1.2,
+        -c,
+        hba_file=/etc/postgresql/pg_hba.conf,
+        -c,
+        password_encryption=scram-sha-256,
+        -c,
+        max_connections=70,
+        -c,
+        shared_buffers=128MB,
+        -c,
+        work_mem=4MB,
+        -c,
+        log_statement=none,
+        -c,
+        log_min_error_statement=panic,
+      ]
+    networks: [database]
+    mem_limit: 768m
+    cpus: 1
+    shm_size: 128m
+    pids_limit: 256
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d postgres]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    stop_grace_period: 60s
+  public:
+    <<: *api
+    # Shared SSO, profile checks and Dine introspection use one instance budget.
+    environment:
+      ApiProtection__RequestsPerMinute: 300
+    image: ${PUBLIC_IMAGE:-huzstudio/public:unreleased}
+    # Internal canonical issuer alias uses port 443; host ingress remains nginx.
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
+    env_file:
+      - path: /etc/huzstudio/runtime/public.env
+        format: raw
+    volumes: [/var/lib/huzstudio/private/public:/private]
+    ports: [127.0.0.1:8441:8443]
+    networks:
+      database:
+      services:
+        aliases: [public.backend.huzstudio.com, api.huzstudio.com]
+  admin:
+    <<: *api
+    image: ${ADMIN_IMAGE:-huzstudio/admin:unreleased}
+    env_file:
+      - path: /etc/huzstudio/runtime/admin.env
+        format: raw
+    volumes: [/var/lib/huzstudio/private/admin:/private]
+    ports: [127.0.0.1:8442:8443]
+    networks:
+      database:
+      services:
+        aliases: [admin.backend.huzstudio.com]
+  platform:
+    <<: *api
+    image: ${PLATFORM_IMAGE:-huzstudio/platform:unreleased}
+    env_file:
+      - path: /etc/huzstudio/runtime/platform.env
+        format: raw
+    volumes: [/var/lib/huzstudio/private/platform:/private]
+    ports: [127.0.0.1:8440:8443]
+    networks:
+      database:
+      services:
+        aliases: [platform.backend.huzstudio.com]
+  dine:
+    <<: *api
+    image: ${DINE_IMAGE:-huzstudio/dine:unreleased}
+    env_file:
+      - path: /etc/huzstudio/runtime/dine.env
+        format: raw
+    volumes: [/var/lib/huzstudio/private/dine:/private]
+    ports: [127.0.0.1:8445:8443]
+    networks:
+      database:
+      services:
+        aliases: [dine.backend.huzstudio.com]
+volumes:
+  postgres-data:
+networks:
+  database:
+    internal: true
+  services:

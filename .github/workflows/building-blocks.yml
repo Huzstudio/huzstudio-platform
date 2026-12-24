@@ -1,0 +1,105 @@
+name: Building Blocks CI
+
+on:
+  pull_request:
+    paths: [building-blocks/**, .github/workflows/building-blocks.yml]
+  push:
+    branches: [main]
+    paths: [building-blocks/**, .github/workflows/building-blocks.yml]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: building-blocks
+
+jobs:
+  foundation:
+    name: Foundation (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: building-blocks/global.json
+      - name: Restore locked dependencies and audit
+        run: dotnet restore Huzstudio.BuildingBlocks.sln --locked-mode
+      - name: Build
+        run: dotnet build Huzstudio.BuildingBlocks.sln -c Release --no-restore
+      - name: Verify C# formatting
+        run: dotnet format Huzstudio.BuildingBlocks.sln --verify-no-changes --no-restore
+      - name: Test package behavior
+        run: dotnet test Huzstudio.BuildingBlocks.sln -c Release --no-build --no-restore
+      - name: Verify real package consumption
+        run: python3 scripts/verify-package.py
+      - name: Run sample without external telemetry
+        run: dotnet run --project samples/Observability.Sample -c Release --no-build --no-restore
+      - name: Exercise bounded Kestrel load on loopback
+        run: python3 scripts/verify-http-load.py
+      - name: Verify build policy and package consumption
+        run: python3 scripts/verify.py
+      - name: Pack shared NuGet libraries
+        if: runner.os == 'Linux'
+        run: |
+          dotnet pack src/Huzstudio.AspNetCore -c Release --no-build -p:RepositoryCommit="$GITHUB_SHA" -o artifacts/nuget
+          dotnet pack src/Huzstudio.Observability -c Release --no-build -p:RepositoryCommit="$GITHUB_SHA" -o artifacts/nuget
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: building-blocks-nuget
+          path: building-blocks/artifacts/nuget/*.nupkg
+          if-no-files-found: error
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan history and working tree
+        run: python3 scripts/scan-secrets.py
+
+  shared-web:
+    name: Shared web packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        package: [turnstile-react, i18n]
+    defaults:
+      run:
+        working-directory: building-blocks/web/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.20.0'
+      - run: npm ci
+      - run: npm audit
+      - run: npm run check
+      - run: npm test
+      - run: npm pack --pack-destination "$RUNNER_TEMP"

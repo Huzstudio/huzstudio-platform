@@ -1,0 +1,48 @@
+name: Platform checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [auth, account, admin]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/${{ matrix.app }}/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run format:check
+      - run: npm run build
+  backend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+      - run: python3 -m unittest discover -s tests/deployment -v
+      - run: python3 scripts/verify-feed.py
+      - run: python3 scripts/scan-secrets.py
+      - run: dotnet restore Huzstudio.Platform.sln --locked-mode
+      - run: dotnet build Huzstudio.Platform.sln -c Release --no-restore
+      - run: dotnet format Huzstudio.Platform.sln --verify-no-changes --no-restore
+      - run: dotnet test Huzstudio.Platform.sln -c Release --no-build --no-restore --filter 'TestCategory!=PostgreSQL'
+      - run: python3 scripts/verify-local.py

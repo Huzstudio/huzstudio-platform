@@ -1,0 +1,707 @@
+{
+  "14 gün içinde başarılı giriş yapmanız bu talebi iptal eder. Süre dolduğunda geri alınamaz.": {
+    "tr": "14 gün içinde başarılı giriş yapmanız bu talebi iptal eder. Süre dolduğunda geri alınamaz.",
+    "en": "Signing in successfully within 14 days cancels this request. After the deadline, it cannot be undone.",
+    "ru": "Успешный вход в течение 14 дней отменяет этот запрос. По истечении срока отмена невозможна."
+  },
+  "14 gün sonra kalıcı silme işlemini onaylayın": {
+    "tr": "14 gün sonra kalıcı silme işlemini onaylayın",
+    "en": "Confirm permanent deletion after 14 days",
+    "ru": "Подтвердите безвозвратное удаление через 14 дней"
+  },
+  "15–128 karakter kullanın.": {
+    "tr": "15–128 karakter kullanın.",
+    "en": "Use 15–128 characters.",
+    "ru": "Используйте от 15 до 128 символов."
+  },
+  "Ana gezinme": {
+    "tr": "Ana gezinme",
+    "en": "Main navigation",
+    "ru": "Основная навигация"
+  },
+  "Açılış:": {
+    "tr": "Açılış:",
+    "en": "Created:",
+    "ru": "Дата создания:"
+  },
+  "Bilgiler başka bir yerde değişti. Sayfayı yenileyip tekrar deneyin.": {
+    "tr": "Bilgiler başka bir yerde değişti. Sayfayı yenileyip tekrar deneyin.",
+    "en": "Your details changed elsewhere. Refresh the page and try again.",
+    "ru": "Данные изменены в другом месте. Обновите страницу и попробуйте снова."
+  },
+  "Bilgileri kontrol edip tekrar deneyin.": {
+    "tr": "Bilgileri kontrol edip tekrar deneyin.",
+    "en": "Check your details and try again.",
+    "ru": "Проверьте данные и попробуйте снова."
+  },
+  "Bu anahtarı doğrulayıcı uygulamanıza elle ekleyin. Ardından uygulamanın ürettiği kodu girin. Anahtar 10 dakika geçerlidir.": {
+    "tr": "Bu anahtarı doğrulayıcı uygulamanıza elle ekleyin. Ardından uygulamanın ürettiği kodu girin. Anahtar 10 dakika geçerlidir.",
+    "en": "Add this key manually to your authenticator app, then enter the generated code. The key is valid for 10 minutes.",
+    "ru": "Добавьте этот ключ вручную в приложение-аутентификатор. Затем введите код, созданный приложением. Ключ действует 10 минут."
+  },
+  "Bu cihazdan çıkış yap": {
+    "tr": "Bu cihazdan çıkış yap",
+    "en": "Sign out of this device",
+    "ru": "Выйти на этом устройстве"
+  },
+  "Bu işlemden sonra tüm oturumlarınız kapatılır. Yeni kurtarma kodları üretilirse eskileri geçersiz olur.": {
+    "tr": "Bu işlemden sonra tüm oturumlarınız kapatılır. Yeni kurtarma kodları üretilirse eskileri geçersiz olur.",
+    "en": "This action signs you out of all sessions. Generating new recovery codes invalidates the old ones.",
+    "ru": "После этого действия все сеансы будут завершены. При создании новых кодов восстановления старые станут недействительными."
+  },
+  "Bu oturum kapatılsın mı?": {
+    "tr": "Bu oturum kapatılsın mı?",
+    "en": "End this session?",
+    "ru": "Завершить этот сеанс?"
+  },
+  "Değiştir": {
+    "tr": "Değiştir",
+    "en": "Change",
+    "ru": "Изменить"
+  },
+  "Dondur ve çıkış yap": {
+    "tr": "Dondur ve çıkış yap",
+    "en": "Freeze and sign out",
+    "ru": "Заморозить и выйти"
+  },
+  "Dosya boyutu en fazla 8 MB olabilir.": {
+    "tr": "Dosya boyutu en fazla 8 MB olabilir.",
+    "en": "The file must be no larger than 8 MB.",
+    "ru": "Размер файла не должен превышать 8 МБ."
+  },
+  "Dosya okunamadı.": {
+    "tr": "Dosya okunamadı.",
+    "en": "Could not read the file.",
+    "ru": "Не удалось прочитать файл."
+  },
+  "Doğrula ve etkinleştir": {
+    "tr": "Doğrula ve etkinleştir",
+    "en": "Verify and enable",
+    "ru": "Подтвердить и включить"
+  },
+  "Doğrulama bağlantısı gönder": {
+    "tr": "Doğrulama bağlantısı gönder",
+    "en": "Send verification link",
+    "ru": "Отправить ссылку для подтверждения"
+  },
+  "Doğrulama kodu": {
+    "tr": "Doğrulama kodu",
+    "en": "Verification code",
+    "ru": "Код подтверждения"
+  },
+  "Doğrulama kodu veya kurtarma kodundan yalnız birini girin.": {
+    "tr": "Doğrulama kodu veya kurtarma kodundan yalnız birini girin.",
+    "en": "Enter either a verification code or a recovery code.",
+    "ru": "Введите только один код: код подтверждения или код восстановления."
+  },
+  "Doğrulamayı kapat ve çıkış yap": {
+    "tr": "Doğrulamayı kapat ve çıkış yap",
+    "en": "Disable verification and sign out",
+    "ru": "Отключить проверку и выйти"
+  },
+  "Doğum tarihi": {
+    "tr": "Doğum tarihi",
+    "en": "Date of birth",
+    "ru": "Дата рождения"
+  },
+  "E-posta adresi": {
+    "tr": "E-posta adresi",
+    "en": "Email address",
+    "ru": "Адрес электронной почты"
+  },
+  "E-posta adresinizi ve şifrenizi güncelleyin, hesabınıza erişimi koruyun.": {
+    "tr": "E-posta adresinizi ve şifrenizi güncelleyin, hesabınıza erişimi koruyun.",
+    "en": "Update your email and password and protect access to your account.",
+    "ru": "Обновите электронную почту и пароль, защитите доступ к аккаунту."
+  },
+  "En fazla 8 MB boyutunda JPG, PNG veya WebP seçin.": {
+    "tr": "En fazla 8 MB boyutunda JPG, PNG veya WebP seçin.",
+    "en": "Choose a JPG, PNG or WebP no larger than 8 MB.",
+    "ru": "Выберите JPG, PNG или WebP размером не более 8 МБ."
+  },
+  "Etkin oturumlarınızı görüntüleyin, erişimleri sonlandırın ve çıkış yapın.": {
+    "tr": "Etkin oturumlarınızı görüntüleyin, erişimleri sonlandırın ve çıkış yapın.",
+    "en": "View active sessions, end access and sign out.",
+    "ru": "Просматривайте активные сеансы, прекращайте доступ и выходите из аккаунта."
+  },
+  "Evet, kapat": {
+    "tr": "Evet, kapat",
+    "en": "Yes, end session",
+    "ru": "Да, завершить"
+  },
+  "Fotoğraf değiştir": {
+    "tr": "Fotoğraf değiştir",
+    "en": "Change photo",
+    "ru": "Изменить фото"
+  },
+  "Fotoğraf güncellenemedi.": {
+    "tr": "Fotoğraf güncellenemedi.",
+    "en": "Could not update the photo.",
+    "ru": "Не удалось обновить фото."
+  },
+  "Geçerlilik:": {
+    "tr": "Geçerlilik:",
+    "en": "Expires:",
+    "ru": "Действует до:"
+  },
+  "Gönderiliyor…": {
+    "tr": "Gönderiliyor…",
+    "en": "Sending…",
+    "ru": "Отправка…"
+  },
+  "Güncelleniyor…": {
+    "tr": "Güncelleniyor…",
+    "en": "Updating…",
+    "ru": "Обновление…"
+  },
+  "Güvenlik bilgileri alınamadı.": {
+    "tr": "Güvenlik bilgileri alınamadı.",
+    "en": "Could not load security information.",
+    "ru": "Не удалось загрузить сведения о безопасности."
+  },
+  "Hesabı dondur": {
+    "tr": "Hesabı dondur",
+    "en": "Freeze account",
+    "ru": "Заморозить аккаунт"
+  },
+  "Hesabı dondurma veya silme": {
+    "tr": "Hesabı dondurma veya silme",
+    "en": "Freeze or delete account",
+    "ru": "Заморозка или удаление аккаунта"
+  },
+  "Hesabı kalıcı olarak sil": {
+    "tr": "Hesabı kalıcı olarak sil",
+    "en": "Permanently delete account",
+    "ru": "Удалить аккаунт навсегда"
+  },
+  "Hesabım": {
+    "tr": "Hesabım",
+    "en": "My account",
+    "ru": "Мой аккаунт"
+  },
+  "Hesabımı dondur": {
+    "tr": "Hesabımı dondur",
+    "en": "Freeze my account",
+    "ru": "Заморозить мой аккаунт"
+  },
+  "Hesabımın 14 gün sonra kalıcı olarak silineceğini ve bu sürede giriş yaparsam talebin iptal olacağını anladım.": {
+    "tr": "Hesabımın 14 gün sonra kalıcı olarak silineceğini ve bu sürede giriş yaparsam talebin iptal olacağını anladım.",
+    "en": "I understand that my account will be permanently deleted after 14 days and that signing in during this period cancels the request.",
+    "ru": "Я понимаю, что мой аккаунт будет удалён навсегда через 14 дней и что вход в течение этого срока отменит запрос."
+  },
+  "Hesabımın dondurulmasını ve çıkış yapılmasını onaylıyorum.": {
+    "tr": "Hesabımın dondurulmasını ve çıkış yapılmasını onaylıyorum.",
+    "en": "I confirm freezing my account and signing out.",
+    "ru": "Подтверждаю заморозку аккаунта и выход из него."
+  },
+  "Hesabınız dondurulur ve tüm oturumlarınız kapatılır. Bilgileriniz korunur. Tekrar başarılı giriş yaptığınızda hesabınız yeniden açılır.": {
+    "tr": "Hesabınız dondurulur ve tüm oturumlarınız kapatılır. Bilgileriniz korunur. Tekrar başarılı giriş yaptığınızda hesabınız yeniden açılır.",
+    "en": "Your account will be frozen and all sessions ended. Your information is kept. Signing in successfully reactivates your account.",
+    "ru": "Аккаунт будет заморожен, а все сеансы завершены. Ваши данные сохранятся. После следующего успешного входа аккаунт снова станет активным."
+  },
+  "Hesabınıza ait etkin oturumları buradan yönetin.": {
+    "tr": "Hesabınıza ait etkin oturumları buradan yönetin.",
+    "en": "Manage your account's active sessions here.",
+    "ru": "Управляйте активными сеансами аккаунта здесь."
+  },
+  "Hesabınızdan güvenli şekilde çıkış yapın.": {
+    "tr": "Hesabınızdan güvenli şekilde çıkış yapın.",
+    "en": "Sign out of your account securely.",
+    "ru": "Безопасно выйдите из аккаунта."
+  },
+  "Hesabınızı dondurmak istediğinizden emin misiniz?": {
+    "tr": "Hesabınızı dondurmak istediğinizden emin misiniz?",
+    "en": "Are you sure you want to freeze your account?",
+    "ru": "Вы уверены, что хотите заморозить аккаунт?"
+  },
+  "Hesap adı: Huzstudio · Algoritma: SHA1 · 6 hane · 30 saniye": {
+    "tr": "Hesap adı: Huzstudio · Algoritma: SHA1 · 6 hane · 30 saniye",
+    "en": "Account name: Huzstudio · Algorithm: SHA1 · 6 digits · 30 seconds",
+    "ru": "Название аккаунта: Huzstudio · Алгоритм: SHA1 · 6 цифр · 30 секунд"
+  },
+  "Hesap ayarları": {
+    "tr": "Hesap ayarları",
+    "en": "Account settings",
+    "ru": "Настройки аккаунта"
+  },
+  "Hesap e-postası": {
+    "tr": "Hesap e-postası",
+    "en": "Account email",
+    "ru": "Электронная почта аккаунта"
+  },
+  "Hesap erişimi": {
+    "tr": "Hesap erişimi",
+    "en": "Account access",
+    "ru": "Доступ к аккаунту"
+  },
+  "Hesap ve profil": {
+    "tr": "Hesap ve profil",
+    "en": "Account and profile",
+    "ru": "Аккаунт и профиль"
+  },
+  "Hesap ve profil ayarları": {
+    "tr": "Hesap ve profil ayarları",
+    "en": "Account and profile settings",
+    "ru": "Настройки аккаунта и профиля"
+  },
+  "Hizmete şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.": {
+    "tr": "Hizmete şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "en": "The service is unavailable. Please try again later.",
+    "ru": "Сервис сейчас недоступен. Попробуйте позже."
+  },
+  "Huzstudio hesabınıza giriş yaptığınız doğrulanmış adresiniz.": {
+    "tr": "Huzstudio hesabınıza giriş yaptığınız doğrulanmış adresiniz.",
+    "en": "Your verified address used to sign in to Huzstudio.",
+    "ru": "Ваш подтверждённый адрес для входа в Huzstudio."
+  },
+  "Huzstudio oturumu ·": {
+    "tr": "Huzstudio oturumu ·",
+    "en": "Huzstudio session ·",
+    "ru": "Сеанс Huzstudio ·"
+  },
+  "JPG, PNG veya WebP · En fazla 8 MB ve 4096 × 4096 piksel. Fotoğrafınız optimize edilerek WebP olarak saklanır.": {
+    "tr": "JPG, PNG veya WebP · En fazla 8 MB ve 4096 × 4096 piksel. Fotoğrafınız optimize edilerek WebP olarak saklanır.",
+    "en": "JPG, PNG or WebP · Up to 8 MB and 4096 × 4096 pixels. Your photo is optimized and stored as WebP.",
+    "ru": "JPG, PNG или WebP · Не более 8 МБ и 4096 × 4096 пикселей. Фото оптимизируется и сохраняется в формате WebP."
+  },
+  "Kaldır": {
+    "tr": "Kaldır",
+    "en": "Remove",
+    "ru": "Удалить"
+  },
+  "Kalıcı silme talebi oluştur": {
+    "tr": "Kalıcı silme talebi oluştur",
+    "en": "Request permanent deletion",
+    "ru": "Запросить безвозвратное удаление"
+  },
+  "Kapatılıyor…": {
+    "tr": "Kapatılıyor…",
+    "en": "Ending sessions…",
+    "ru": "Завершение сеансов…"
+  },
+  "Konum": {
+    "tr": "Konum",
+    "en": "Location",
+    "ru": "Местоположение"
+  },
+  "Konum listesi tamamlanamadı.": {
+    "tr": "Konum listesi tamamlanamadı.",
+    "en": "Could not load the complete location list.",
+    "ru": "Не удалось загрузить полный список местоположений."
+  },
+  "Konum listesi yüklenemedi.": {
+    "tr": "Konum listesi yüklenemedi.",
+    "en": "Could not load locations.",
+    "ru": "Не удалось загрузить список местоположений."
+  },
+  "Konum listesi yüklenemedi. Lütfen tekrar deneyin.": {
+    "tr": "Konum listesi yüklenemedi. Lütfen tekrar deneyin.",
+    "en": "Could not load locations. Please try again.",
+    "ru": "Не удалось загрузить список местоположений. Попробуйте снова."
+  },
+  "Kurtarma kodları": {
+    "tr": "Kurtarma kodları",
+    "en": "Recovery codes",
+    "ru": "Коды восстановления"
+  },
+  "Kurtarma kodlarını güvenli bir yere kaydedin. Her kod yalnız bir kez kullanılabilir ve bu ekran kapandıktan sonra tekrar görüntülenmez.": {
+    "tr": "Kurtarma kodlarını güvenli bir yere kaydedin. Her kod yalnız bir kez kullanılabilir ve bu ekran kapandıktan sonra tekrar görüntülenmez.",
+    "en": "Save these recovery codes somewhere safe. Each code can be used only once and cannot be viewed again after closing this screen.",
+    "ru": "Сохраните коды восстановления в надёжном месте. Каждый код можно использовать только один раз. После закрытия этого окна просмотреть их снова будет нельзя."
+  },
+  "Kurtarma kodlarını yenile": {
+    "tr": "Kurtarma kodlarını yenile",
+    "en": "Renew recovery codes",
+    "ru": "Обновить коды восстановления"
+  },
+  "Kurulum anahtarı oluştur": {
+    "tr": "Kurulum anahtarı oluştur",
+    "en": "Generate setup key",
+    "ru": "Создать ключ настройки"
+  },
+  "Kurulum bu adımda etkinleşmez; doğrulama koduyla onaylamanız gerekir.": {
+    "tr": "Kurulum bu adımda etkinleşmez; doğrulama koduyla onaylamanız gerekir.",
+    "en": "Setup is not active yet; confirm it with a verification code.",
+    "ru": "На этом шаге настройка ещё не активируется; её нужно подтвердить кодом."
+  },
+  "MFA etkinse doğrulama kodu veya kurtarma kodundan yalnız birini girin.": {
+    "tr": "MFA etkinse doğrulama kodu veya kurtarma kodundan yalnız birini girin.",
+    "en": "If MFA is enabled, enter either a verification code or a recovery code.",
+    "ru": "Если MFA включена, введите только один код: код подтверждения или код восстановления."
+  },
+  "Mevcut şifre": {
+    "tr": "Mevcut şifre",
+    "en": "Current password",
+    "ru": "Текущий пароль"
+  },
+  "Oturum bilgileri alınamadı. Yeniden giriş yapıp tekrar deneyin.": {
+    "tr": "Oturum bilgileri alınamadı. Yeniden giriş yapıp tekrar deneyin.",
+    "en": "Could not load sessions. Sign in again and retry.",
+    "ru": "Не удалось загрузить сведения о сеансах. Войдите снова и повторите попытку."
+  },
+  "Oturum kapatma onayı": {
+    "tr": "Oturum kapatma onayı",
+    "en": "Confirm sign-out",
+    "ru": "Подтверждение выхода"
+  },
+  "Oturum kapatılamadı.": {
+    "tr": "Oturum kapatılamadı.",
+    "en": "Could not end the session.",
+    "ru": "Не удалось завершить сеанс."
+  },
+  "Oturum kapatıldı. Mevcut oturumunuzu kapattıysanız yeniden giriş yapmanız gerekir.": {
+    "tr": "Oturum kapatıldı. Mevcut oturumunuzu kapattıysanız yeniden giriş yapmanız gerekir.",
+    "en": "Session ended. If you ended your current session, sign in again.",
+    "ru": "Сеанс завершён. Если вы завершили текущий сеанс, войдите снова."
+  },
+  "Oturumlar ve hesap işlemleri": {
+    "tr": "Oturumlar ve hesap işlemleri",
+    "en": "Sessions and account actions",
+    "ru": "Сеансы и действия с аккаунтом"
+  },
+  "Oturumu kapat": {
+    "tr": "Oturumu kapat",
+    "en": "End session",
+    "ru": "Завершить сеанс"
+  },
+  "Oturumunuz sona erdi. Yeniden giriş yapın.": {
+    "tr": "Oturumunuz sona erdi. Yeniden giriş yapın.",
+    "en": "Your session has expired. Sign in again.",
+    "ru": "Срок действия сеанса истёк. Войдите снова."
+  },
+  "Profil bilgileriniz kaydedildi.": {
+    "tr": "Profil bilgileriniz kaydedildi.",
+    "en": "Your profile has been saved.",
+    "ru": "Данные профиля сохранены."
+  },
+  "Profil fotoğrafı": {
+    "tr": "Profil fotoğrafı",
+    "en": "Profile photo",
+    "ru": "Фото профиля"
+  },
+  "Profil fotoğrafı seç": {
+    "tr": "Profil fotoğrafı seç",
+    "en": "Choose profile photo",
+    "ru": "Выбрать фото профиля"
+  },
+  "Profil fotoğrafınız": {
+    "tr": "Profil fotoğrafınız",
+    "en": "Your profile photo",
+    "ru": "Ваше фото профиля"
+  },
+  "Profil fotoğrafınızı ve kişisel bilgilerinizi yönetin.": {
+    "tr": "Profil fotoğrafınızı ve kişisel bilgilerinizi yönetin.",
+    "en": "Manage your profile photo and personal information.",
+    "ru": "Управляйте фото профиля и личными данными."
+  },
+  "Profil kaydedilemedi.": {
+    "tr": "Profil kaydedilemedi.",
+    "en": "Could not save your profile.",
+    "ru": "Не удалось сохранить профиль."
+  },
+  "Profil ve kişisel bilgiler": {
+    "tr": "Profil ve kişisel bilgiler",
+    "en": "Profile and personal information",
+    "ru": "Профиль и личные данные"
+  },
+  "Profili kaydet": {
+    "tr": "Profili kaydet",
+    "en": "Save profile",
+    "ru": "Сохранить профиль"
+  },
+  "Seçilmedi": {
+    "tr": "Seçilmedi",
+    "en": "Not selected",
+    "ru": "Не выбрано"
+  },
+  "Silme talebini onayla ve çıkış yap": {
+    "tr": "Silme talebini onayla ve çıkış yap",
+    "en": "Confirm deletion request and sign out",
+    "ru": "Подтвердить запрос на удаление и выйти"
+  },
+  "Silme talebinizden 14 gün sonra hesabınız kalıcı olarak silinir. Bu süre içerisinde hesabınıza tekrar başarılı giriş yaparsanız silme talebiniz iptal edilir. Talep oluşturulduğunda tüm oturumlarınız kapatılır.": {
+    "tr": "Silme talebinizden 14 gün sonra hesabınız kalıcı olarak silinir. Bu süre içerisinde hesabınıza tekrar başarılı giriş yaparsanız silme talebiniz iptal edilir. Talep oluşturulduğunda tüm oturumlarınız kapatılır.",
+    "en": "Your account will be permanently deleted 14 days after your request. Signing in successfully during this period cancels deletion. Creating the request ends all sessions.",
+    "ru": "Аккаунт будет удалён навсегда через 14 дней после запроса. Успешный вход в течение этого срока отменяет запрос на удаление. При создании запроса все сеансы завершаются."
+  },
+  "Tekrar dene": {
+    "tr": "Tekrar dene",
+    "en": "Try again",
+    "ru": "Повторить"
+  },
+  "Telefon numarası": {
+    "tr": "Telefon numarası",
+    "en": "Phone number",
+    "ru": "Номер телефона"
+  },
+  "Tüm cihazlardaki oturumlarınızı sonlandırın. Devam etmek için tekrar giriş yapmanız gerekir.": {
+    "tr": "Tüm cihazlardaki oturumlarınızı sonlandırın. Devam etmek için tekrar giriş yapmanız gerekir.",
+    "en": "End sessions on all devices. You will need to sign in again to continue.",
+    "ru": "Завершите сеансы на всех устройствах. Для продолжения потребуется войти снова."
+  },
+  "Tüm cihazlardan çıkış yapılacak. Giriş yaparak hesabınızı yeniden açabilirsiniz.": {
+    "tr": "Tüm cihazlardan çıkış yapılacak. Giriş yaparak hesabınızı yeniden açabilirsiniz.",
+    "en": "You will be signed out of all devices. Signing in reactivates your account.",
+    "ru": "Будет выполнен выход на всех устройствах. Вы сможете активировать аккаунт снова, войдя в него."
+  },
+  "Tüm oturumları kapat ve çıkış yap": {
+    "tr": "Tüm oturumları kapat ve çıkış yap",
+    "en": "End all sessions and sign out",
+    "ru": "Завершить все сеансы и выйти"
+  },
+  "Tüm oturumlarınız kapatılsın mı?": {
+    "tr": "Tüm oturumlarınız kapatılsın mı?",
+    "en": "End all sessions?",
+    "ru": "Завершить все сеансы?"
+  },
+  "Vazgeç": {
+    "tr": "Vazgeç",
+    "en": "Cancel",
+    "ru": "Отмена"
+  },
+  "Veya kurtarma kodu": {
+    "tr": "Veya kurtarma kodu",
+    "en": "Or recovery code",
+    "ru": "Или код восстановления"
+  },
+  "Yeni e-posta adresi": {
+    "tr": "Yeni e-posta adresi",
+    "en": "New email address",
+    "ru": "Новый адрес электронной почты"
+  },
+  "Yeni e-posta adresinize doğrulama bağlantısı gönderdik. Doğrulanana kadar mevcut adresiniz geçerli.": {
+    "tr": "Yeni e-posta adresinize doğrulama bağlantısı gönderdik. Doğrulanana kadar mevcut adresiniz geçerli.",
+    "en": "We sent a verification link to your new email. Your current address remains active until verification.",
+    "ru": "Мы отправили ссылку для подтверждения на новый адрес. До подтверждения текущий адрес остаётся действующим."
+  },
+  "Yeni kurtarma kodları oluştur": {
+    "tr": "Yeni kurtarma kodları oluştur",
+    "en": "Generate new recovery codes",
+    "ru": "Создать новые коды восстановления"
+  },
+  "Yeni şifre": {
+    "tr": "Yeni şifre",
+    "en": "New password",
+    "ru": "Новый пароль"
+  },
+  "Yeni şifreler eşleşmiyor.": {
+    "tr": "Yeni şifreler eşleşmiyor.",
+    "en": "The new passwords do not match.",
+    "ru": "Новые пароли не совпадают."
+  },
+  "Yeni şifreyi tekrar girin": {
+    "tr": "Yeni şifreyi tekrar girin",
+    "en": "Confirm new password",
+    "ru": "Повторите новый пароль"
+  },
+  "Yeniden giriş yap": {
+    "tr": "Yeniden giriş yap",
+    "en": "Sign in again",
+    "ru": "Войти снова"
+  },
+  "Yükleniyor…": {
+    "tr": "Yükleniyor…",
+    "en": "Loading…",
+    "ru": "Загрузка…"
+  },
+  "Çok fazla işlem yaptınız. Biraz bekleyip tekrar deneyin.": {
+    "tr": "Çok fazla işlem yaptınız. Biraz bekleyip tekrar deneyin.",
+    "en": "Too many requests. Please wait and try again.",
+    "ru": "Слишком много операций. Подождите немного и попробуйте снова."
+  },
+  "Çıkış yap": {
+    "tr": "Çıkış yap",
+    "en": "Sign out",
+    "ru": "Выйти"
+  },
+  "Çıkış yapılıyor…": {
+    "tr": "Çıkış yapılıyor…",
+    "en": "Signing out…",
+    "ru": "Выход…"
+  },
+  "Ülke / bölge": {
+    "tr": "Ülke / bölge",
+    "en": "Country / region",
+    "ru": "Страна / регион"
+  },
+  "Ülke koduyla birlikte. Telefon doğrulaması yapılmaz.": {
+    "tr": "Ülke koduyla birlikte. Telefon doğrulaması yapılmaz.",
+    "en": "Include the country code. Phone verification is not performed.",
+    "ru": "Укажите код страны. Номер телефона не проверяется."
+  },
+  "İki adımlı doğrulama": {
+    "tr": "İki adımlı doğrulama",
+    "en": "Two-factor authentication",
+    "ru": "Двухфакторная аутентификация"
+  },
+  "İki adımlı doğrulama kodu (etkinse)": {
+    "tr": "İki adımlı doğrulama kodu (etkinse)",
+    "en": "Two-factor authentication code (if enabled)",
+    "ru": "Код двухфакторной аутентификации (если включена)"
+  },
+  "İki adımlı doğrulamayı kapat": {
+    "tr": "İki adımlı doğrulamayı kapat",
+    "en": "Disable two-factor authentication",
+    "ru": "Отключить двухфакторную аутентификацию"
+  },
+  "İki adımlı doğrulamayı kur": {
+    "tr": "İki adımlı doğrulamayı kur",
+    "en": "Set up two-factor authentication",
+    "ru": "Настроить двухфакторную аутентификацию"
+  },
+  "İl / birinci idari bölge": {
+    "tr": "İl / birinci idari bölge",
+    "en": "State / first administrative area",
+    "ru": "Область / административная единица первого уровня"
+  },
+  "İlçe / ikinci idari bölge": {
+    "tr": "İlçe / ikinci idari bölge",
+    "en": "District / second administrative area",
+    "ru": "Район / административная единица второго уровня"
+  },
+  "İsteğe bağlıdır. Doğrulayıcı uygulamanızdaki tek kullanımlık kodla hesabınızı koruyun.": {
+    "tr": "İsteğe bağlıdır. Doğrulayıcı uygulamanızdaki tek kullanımlık kodla hesabınızı koruyun.",
+    "en": "Optional. Protect your account with a one-time code from your authenticator app.",
+    "ru": "Необязательно. Защитите аккаунт одноразовым кодом из приложения-аутентификатора."
+  },
+  "İçeriğe geç": {
+    "tr": "İçeriğe geç",
+    "en": "Skip to content",
+    "ru": "Перейти к содержимому"
+  },
+  "İşlem tamamlanamadı.": {
+    "tr": "İşlem tamamlanamadı.",
+    "en": "Could not complete the action.",
+    "ru": "Не удалось завершить операцию."
+  },
+  "İşlem tamamlandı ve tüm oturumlarınız kapatıldı.": {
+    "tr": "İşlem tamamlandı ve tüm oturumlarınız kapatıldı.",
+    "en": "Action completed and all sessions ended.",
+    "ru": "Операция завершена, все сеансы закрыты."
+  },
+  "İşleniyor…": {
+    "tr": "İşleniyor…",
+    "en": "Processing…",
+    "ru": "Обработка…"
+  },
+  "Şifre değiştirilemedi.": {
+    "tr": "Şifre değiştirilemedi.",
+    "en": "Could not change your password.",
+    "ru": "Не удалось изменить пароль."
+  },
+  "Şifre ve güvenlik": {
+    "tr": "Şifre ve güvenlik",
+    "en": "Password and security",
+    "ru": "Пароль и безопасность"
+  },
+  "Şifreniz güncellendi ve tüm oturumlarınız kapatıldı.": {
+    "tr": "Şifreniz güncellendi ve tüm oturumlarınız kapatıldı.",
+    "en": "Your password was updated and all sessions ended.",
+    "ru": "Пароль обновлён, все сеансы завершены."
+  },
+  "Şifrenizi değiştirdikten sonra tüm oturumlarınız kapatılır. Yeni şifrenizle tekrar giriş yapın.": {
+    "tr": "Şifrenizi değiştirdikten sonra tüm oturumlarınız kapatılır. Yeni şifrenizle tekrar giriş yapın.",
+    "en": "Changing your password ends all sessions. Sign in again with your new password.",
+    "ru": "После смены пароля все сеансы будут завершены. Войдите снова с новым паролем."
+  },
+  "Şifreyi güncelle": {
+    "tr": "Şifreyi güncelle",
+    "en": "Update password",
+    "ru": "Обновить пароль"
+  },
+  "Ad": {
+    "tr": "Ad",
+    "en": "First name",
+    "ru": "Имя"
+  },
+  "Soyad": {
+    "tr": "Soyad",
+    "en": "Last name",
+    "ru": "Фамилия"
+  },
+  "Etkin": {
+    "tr": "Etkin",
+    "en": "Enabled",
+    "ru": "Включено"
+  },
+  "Kapalı": {
+    "tr": "Kapalı",
+    "en": "Disabled",
+    "ru": "Отключено"
+  },
+  "Kaydediliyor…": {
+    "tr": "Kaydediliyor…",
+    "en": "Saving…",
+    "ru": "Сохранение…"
+  },
+  "Uygulama dili": {
+    "tr": "Uygulama dili",
+    "en": "Application language",
+    "ru": "Язык приложения"
+  },
+  "Auth, Account ve Dine uygulamalarında kullanılacak dili seçin.": {
+    "tr": "Auth, Account ve Dine uygulamalarında kullanılacak dili seçin.",
+    "en": "Choose the language used in Auth, Account and Dine.",
+    "ru": "Выберите язык для приложений Auth, Account и Dine."
+  },
+  "Otomatik (IP ülkesi, ardından tarayıcı dili)": {
+    "tr": "Otomatik (IP ülkesi, ardından tarayıcı dili)",
+    "en": "Automatic (IP country, then browser language)",
+    "ru": "Автоматически (страна по IP, затем язык браузера)"
+  },
+  "Dil tercihi": {
+    "tr": "Dil tercihi",
+    "en": "Language preference",
+    "ru": "Выбор языка"
+  },
+  "Dili kaydet": {
+    "tr": "Dili kaydet",
+    "en": "Save language",
+    "ru": "Сохранить язык"
+  },
+  "Dil tercihiniz kaydedildi.": {
+    "tr": "Dil tercihiniz kaydedildi.",
+    "en": "Your language preference has been saved.",
+    "ru": "Выбранный язык сохранён."
+  },
+  "Dil tercihi kaydedilemedi. Tekrar deneyin.": {
+    "tr": "Dil tercihi kaydedilemedi. Tekrar deneyin.",
+    "en": "Could not save your language preference. Try again.",
+    "ru": "Не удалось сохранить выбранный язык. Попробуйте снова."
+  },
+  "Seçtiğiniz dil otomatik seçimi geçersiz kılar. Otomatik seçim önce IP ülkesini, ülke bulunamazsa tarayıcı dilini kullanır.": {
+    "tr": "Seçtiğiniz dil otomatik seçimi geçersiz kılar. Otomatik seçim önce IP ülkesini, ülke bulunamazsa tarayıcı dilini kullanır.",
+    "en": "Your selected language overrides automatic detection. Automatic uses your IP country, then your browser language if the country is unavailable.",
+    "ru": "Выбранный вами язык имеет приоритет над автоматическим определением. Автоматический выбор сначала использует страну по IP, а если её определить не удалось — язык браузера."
+  },
+  "Etkin. Kalan kurtarma kodu: {count}.": {
+    "tr": "Etkin. Kalan kurtarma kodu: {count}.",
+    "en": "Enabled. Remaining recovery codes: {count}.",
+    "ru": "Включено. Осталось кодов восстановления: {count}."
+  },
+  "E-posta tercihleri": {
+    "tr": "E-posta tercihleri",
+    "en": "Email preferences",
+    "ru": "Настройки электронной почты"
+  },
+  "Huzstudio ürün haberleri, kampanya ve duyurularını e-postayla almak istiyorum.": {
+    "tr": "Huzstudio ürün haberleri, kampanya ve duyurularını e-postayla almak istiyorum.",
+    "en": "I would like to receive Huzstudio product news, offers and announcements by email.",
+    "ru": "Я хочу получать по электронной почте новости продуктов Huzstudio, специальные предложения и объявления."
+  },
+  "Bu izin isteğe bağlıdır ve her e-postadaki bağlantıyla veya buradan istediğiniz zaman geri alınabilir. Hesap, güvenlik ve ödeme e-postaları bu tercihten bağımsız gönderilir.": {
+    "tr": "Bu izin isteğe bağlıdır ve her e-postadaki bağlantıyla veya buradan istediğiniz zaman geri alınabilir. Hesap, güvenlik ve ödeme e-postaları bu tercihten bağımsız gönderilir.",
+    "en": "This consent is optional and can be withdrawn here or using the link in any email. Account, security and payment emails are sent independently of this preference.",
+    "ru": "Это согласие необязательно и может быть отозвано здесь или по ссылке в любом письме в любое время. Письма об аккаунте, безопасности и платежах отправляются независимо от этого выбора."
+  },
+  "Pazarlama e-postalarına izin verdiniz.": {
+    "tr": "Pazarlama e-postalarına izin verdiniz.",
+    "en": "You have opted in to marketing emails.",
+    "ru": "Вы разрешили маркетинговую рассылку."
+  },
+  "Pazarlama e-postası izniniz kaldırıldı.": {
+    "tr": "Pazarlama e-postası izniniz kaldırıldı.",
+    "en": "You have opted out of marketing emails.",
+    "ru": "Ваше согласие на маркетинговую рассылку отозвано."
+  }
+}

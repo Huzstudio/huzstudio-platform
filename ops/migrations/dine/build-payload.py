@@ -1,0 +1,24 @@
+import argparse,json,uuid,hashlib,datetime,copy
+from pathlib import Path
+parser=argparse.ArgumentParser(description='Build insert-only payload after current Dine model/media validation.')
+parser.add_argument('directory',type=Path)
+root=parser.parse_args().directory
+s=json.loads((root/'source-snapshot.json').read_text());p=json.loads((root/'prepared.json').read_text());u=s['user'];uid=u['id'];org=p['organization_id'];rest=p['restaurant'];rid=rest['id'];now=datetime.datetime.now(datetime.timezone.utc).isoformat();stamp=str(uuid.uuid4())
+user={key:None for key in ('PhoneNumber','LockoutEnd','ConfirmationExpiresAt','ConfirmationLastSentAt','ConfirmationTokenHash','DeletionRequestedAt','DeletionScheduledAt','FrozenAt')}
+user.update(Id=uid,UserName=u['email'],NormalizedUserName=u['email'].upper(),Email=u['email'],NormalizedEmail=u['email'].upper(),EmailConfirmed=bool(u['email_confirmed_at']),PasswordHash='legacy-supabase-bcrypt-v1:'+u['encrypted_password'],SecurityStamp=stamp,ConcurrencyStamp=str(uuid.uuid4()),PhoneNumber=u.get('phone') or None,PhoneNumberConfirmed=bool(u.get('phone_confirmed_at')),TwoFactorEnabled=False,LockoutEnabled=True,AccessFailedCount=0,Disabled=False)
+if s['mfa']:raise RuntimeError('MFA import requires a separate compatibility mapping')
+if u.get('deleted_at') or u.get('banned_until'):raise RuntimeError('Source account requires lifecycle review')
+profile={key:None for key in ('BirthDate','CountryCode','City','District','PhoneNumber','PhotoKey','AdministrativeAreaId','AdministrativeDistrictId','CountryId')};profile.update(UserId=uid,FirstName=u['raw_user_meta_data'].get('first_name',''),LastName=u['raw_user_meta_data'].get('last_name',''),Version=str(uuid.uuid4()))
+dine={'Workspaces':[{'Id':rid,'OrganizationId':org,'QrId':rest['qr_id'],'Settings':p['settings'],'Version':str(uuid.uuid4()),'CreatedAt':rest['created_at']}],'Menus':[],'Versions':[],'Publications':[],'Backups':[],'Assets':[],'Events':[],'Domains':[]}
+for menu in p['menus']:
+ m=menu['source'];tree=menu['draft'];dine['Menus'].append({'Id':m['id'],'OrganizationId':org,'RestaurantId':rid,'Name':m['name'],'Description':m['description'],'Currency':m['currency'],'IsActive':m['is_active'],'SortOrder':m['sort_order'],'CategoryCount':len(tree['categories']),'ProductCount':sum(len(c['products']) for c in tree['categories']),'MenuReady':True,'Draft':tree,'Version':str(uuid.uuid4()),'CreatedAt':m['created_at'],'UpdatedAt':m['updated_at']})
+for v in p['versions']:dine['Versions'].append({'Id':v['id'],'MenuId':v['menu_id'],'OrganizationId':org,'Version':v['version'],'Snapshot':v['snapshot'],'CreatedAt':v['created_at']})
+versions={v['id']:v for v in p['versions']}
+for v in p['publications']:dine['Publications'].append({'MenuId':v['menu_id'],'RestaurantId':rid,'OrganizationId':org,'Revision':v['revision'],'Version':versions[v['version_id']]['version'],'IsPublished':v['is_published'],'IsDefault':v['is_default'],'SourceToken':v['source_token'],'Snapshot':versions[v['version_id']]['snapshot'],'PublishedAt':v['published_at']})
+for v in p['backups']:dine['Backups'].append({'Id':v['id'],'OrganizationId':org,'RestaurantId':rid,'SourceMenu':v['source_menu'],'Name':v['name'],'Reason':v['reason'],'Payload':v['payload'],'CreatedAt':v['created_at'],'RestoredAt':v['restored_at']})
+for v in p['events']:dine['Events'].append({'Id':v['id'],'OrganizationId':org,'Operation':v['operation'],'Code':v['code'],'CreatedAt':v['created_at']})
+for v in p['domains']:dine['Domains'].append({'OrganizationId':org,'RestaurantId':rid,'Subdomain':v['subdomain'],'SubdomainActive':False,'VerifiedPlatformUrl':None,'CustomDomain':v['custom_domain'],'DomainStatus':'pending','VerificationToken':uuid.uuid4().hex,'PublishedBusiness':v['published_business'],'Version':str(uuid.uuid4())})
+for old,key in p['assets'].items():dine['Assets'].append({'Id':str(uuid.uuid5(uuid.NAMESPACE_URL,key)),'OrganizationId':org,'RestaurantId':rid,'Kind':'logo','Key':key,'Size':(root/'logo.webp').stat().st_size,'CreatedAt':now,'ClaimedAt':None})
+payload={'source_sha256':hashlib.sha256((root/'source-snapshot.json').read_bytes()).hexdigest(),'source_user_id':uid,'email':u['email'],'organization_id':org,'restaurant_id':rid,'databases':{'huz_public':{'AspNetUsers':[user],'Profiles':[profile]},'huz_platform':{'Organizations':[{'Id':org,'Name':p['settings']['business_information']['company_name'],'Disabled':False,'Version':str(uuid.uuid4()),'CreatedAt':rest['created_at']}],'Members':[{'OrganizationId':org,'UserId':uid,'Role':'Owner'}],'Access':[{'OrganizationId':org,'ProductId':'dine'}]},'huz_dine':dine},'asset_map':p['assets'],'asset_sha256':hashlib.sha256((root/'logo.webp').read_bytes()).hexdigest()}
+f=root/'payload.json';f.write_text(json.dumps(payload,ensure_ascii=False));f.chmod(0o600)
+print('Payload prepared; table counts',{db:{table:len(rows) for table,rows in tables.items()} for db,tables in payload['databases'].items()})

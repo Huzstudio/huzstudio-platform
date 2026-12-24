@@ -1,0 +1,87 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: account-ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm audit
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run format:check
+      - run: npm run build
+      - name: Start isolated OIDC discovery stub
+        run: |
+          node scripts/test-oidc-discovery.mjs > "$RUNNER_TEMP/oidc-stub.log" 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/oidc-stub.pid"
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:5081/.well-known/openid-configuration >/dev/null; then
+              exit 0
+            fi
+            sleep 0.5
+          done
+          cat "$RUNNER_TEMP/oidc-stub.log"
+          exit 1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: docker build -t huzstudio-account:local .
+
+  deploy:
+    name: Deploy to Hetzner frontend
+    needs: verify
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.HETZNER_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
+      DEPLOY_PRIVATE_KEY: ${{ secrets.HETZNER_DEPLOY_PRIVATE_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.HETZNER_DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and deploy the verified commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          key_file="$RUNNER_TEMP/frontend-deploy-key"
+          known_hosts_file="$RUNNER_TEMP/frontend-known-hosts"
+          archive="$RUNNER_TEMP/frontend-image.tar.gz"
+          trap 'rm -f "$key_file" "$known_hosts_file" "$archive"' EXIT
+          umask 077
+          printf '%s\n' "$DEPLOY_PRIVATE_KEY" > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts_file"
+          image="huzstudio/account:$GITHUB_SHA"
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$image" .
+          docker save "$image" | gzip -1 > "$archive"
+          ssh -i "$key_file" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_hosts_file" \
+            -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+            "$DEPLOY_USER@$DEPLOY_HOST" "deploy-image account $GITHUB_SHA" < "$archive"

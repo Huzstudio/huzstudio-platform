@@ -1,0 +1,103 @@
+name: huzstudio-monitoring
+x-common: &common
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  logging:
+    driver: local
+    options:
+      max-size: 10m
+      max-file: '3'
+services:
+  grafana:
+    <<: *common
+    image: grafana/grafana:13.2.4@sha256:dbbc38ea21103cefb50396340cd88afec779c7e070b0a7bf5a75b4ce46651d3f
+    user: '472:472'
+    environment:
+      GF_SERVER_PROTOCOL: https
+      GF_SERVER_HTTP_PORT: '3000'
+      GF_SERVER_CERT_FILE: /tls/server.crt
+      GF_SERVER_CERT_KEY: /tls/server.key
+      GF_SECURITY_ADMIN_USER: bootstrap
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/admin-password
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: 'false'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+      GOMEMLIMIT: 256MiB
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - /etc/huzstudio/monitoring/grafana-tls:/tls:ro
+      - /etc/huzstudio/monitoring/grafana-admin-password:/run/secrets/admin-password:ro
+    tmpfs: /tmp:size=32m,noexec,nosuid
+    ports: [127.0.0.1:13030:3000]
+    networks:
+      data:
+      services:
+        aliases: [grafana.monitoring.huzstudio.internal]
+    mem_limit: 384m
+    cpus: 0.5
+  prometheus:
+    <<: *common
+    image: prom/prometheus:v3.15.1@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2
+    user: '65534:65534'
+    command:
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=2GB
+      - --web.enable-otlp-receiver
+    environment:
+      GOMEMLIMIT: 384MiB
+    volumes:
+      - prometheus-data:/prometheus
+      - ./prometheus.yaml:/etc/prometheus/prometheus.yaml:ro
+      - ./alerts.yaml:/etc/prometheus/alerts.yaml:ro
+    networks: [data]
+    mem_limit: 512m
+    cpus: 0.5
+  loki:
+    <<: *common
+    image: grafana/loki:3.7.9@sha256:0db216b630ae1f348a1584c67f3cead8b4c1fc839169a39501db664744158e28
+    user: '10001:10001'
+    command: [-config.file=/etc/loki/config.yaml]
+    environment:
+      GOMEMLIMIT: 288MiB
+    volumes:
+      - loki-data:/loki
+      - ./loki.yaml:/etc/loki/config.yaml:ro
+    tmpfs: /tmp:size=32m,noexec,nosuid
+    networks: [data]
+    mem_limit: 384m
+    cpus: 0.5
+  collector:
+    <<: *common
+    image: otel/opentelemetry-collector-contrib:0.163.2@sha256:7f22d2a6748110ffb6a59bc0df448bccbf501cdb667d610ede4c61d3863d5849
+    user: '10001:10001'
+    command: [--config=/etc/otelcol/config.yaml]
+    environment:
+      GOMEMLIMIT: 96MiB
+    volumes:
+      - ./collector.yaml:/etc/otelcol/config.yaml:ro
+      - /etc/huzstudio/monitoring/collector-tls:/tls:ro
+    networks:
+      data:
+      services:
+        aliases: [otlp.monitoring.huzstudio.internal]
+    mem_limit: 128m
+    cpus: 0.5
+volumes:
+  grafana-data:
+  prometheus-data:
+  loki-data:
+networks:
+  services:
+    external: true
+    name: huzstudio-backend_services
+  data:
+    internal: true

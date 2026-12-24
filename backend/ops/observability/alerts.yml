@@ -1,0 +1,262 @@
+{
+  "groups": [
+    {
+      "name": "huzstudio-platform",
+      "interval": "30s",
+      "rules": [
+        {
+          "alert": "HuzstudioNotReady",
+          "expr": "min(huzstudio_service_ready{service_name=\"huzstudio-platform-api\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\"}>time()-45)) < 1",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "Service readiness is unhealthy."
+          }
+        },
+        {
+          "alert": "HuzstudioTelemetryMissing",
+          "expr": "(time() - max(huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\"}) > 120) or absent_over_time(huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\"}[2m])",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "No process telemetry for at least two minutes."
+          }
+        },
+        {
+          "alert": "HuzstudioHighErrorRate",
+          "expr": "sum(rate(huzstudio_http_requests_total{service_name=\"huzstudio-platform-api\",status=~\"5..\"}[5m])) / sum(rate(huzstudio_http_requests_total{service_name=\"huzstudio-platform-api\"}[5m])) > 0.05",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "HTTP 5xx ratio exceeds 5% over five minutes."
+          }
+        },
+        {
+          "alert": "HuzstudioSlowRequests",
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(huzstudio_http_duration_seconds_bucket{service_name=\"huzstudio-platform-api\"}[5m]))) > 1",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "HTTP p95 exceeds one second."
+          }
+        },
+        {
+          "alert": "HuzstudioHighCpu",
+          "expr": "max(huzstudio_process_cpu_ratio{service_name=\"huzstudio-platform-api\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\"}>time()-45)) > 0.8",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "Process CPU exceeds 80% of assigned processor capacity."
+          }
+        },
+        {
+          "alert": "HuzstudioHighMemory",
+          "expr": "max(huzstudio_process_memory_bytes{service_name=\"huzstudio-platform-api\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\"}>time()-45)) > 1073741824",
+          "for": "5m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "Process working set exceeds 1 GiB."
+          }
+        },
+        {
+          "alert": "HuzstudioDatabaseUnavailable",
+          "expr": "min(huzstudio_database_available{service_name=\"huzstudio-platform-api\"}) < 1",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-platform-api",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "Own database statistics are unavailable."
+          }
+        },
+        {
+          "alert": "HuzstudioNotReady",
+          "expr": "min(huzstudio_service_ready{service_name=\"huzstudio-identity-public\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-public\"}>time()-45)) < 1",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "Service readiness is unhealthy."
+          }
+        },
+        {
+          "alert": "HuzstudioTelemetryMissing",
+          "expr": "(time() - max(huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-public\"}) > 120) or absent_over_time(huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-public\"}[2m])",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "No process telemetry for at least two minutes."
+          }
+        },
+        {
+          "alert": "HuzstudioHighErrorRate",
+          "expr": "sum(rate(huzstudio_http_requests_total{service_name=\"huzstudio-identity-public\",status=~\"5..\"}[5m])) / sum(rate(huzstudio_http_requests_total{service_name=\"huzstudio-identity-public\"}[5m])) > 0.05",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "HTTP 5xx ratio exceeds 5% over five minutes."
+          }
+        },
+        {
+          "alert": "HuzstudioSlowRequests",
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(huzstudio_http_duration_seconds_bucket{service_name=\"huzstudio-identity-public\"}[5m]))) > 1",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "HTTP p95 exceeds one second."
+          }
+        },
+        {
+          "alert": "HuzstudioHighCpu",
+          "expr": "max(huzstudio_process_cpu_ratio{service_name=\"huzstudio-identity-public\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-public\"}>time()-45)) > 0.8",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "Process CPU exceeds 80% of assigned processor capacity."
+          }
+        },
+        {
+          "alert": "HuzstudioHighMemory",
+          "expr": "max(huzstudio_process_memory_bytes{service_name=\"huzstudio-identity-public\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-public\"}>time()-45)) > 1073741824",
+          "for": "5m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "Process working set exceeds 1 GiB."
+          }
+        },
+        {
+          "alert": "HuzstudioDatabaseUnavailable",
+          "expr": "min(huzstudio_database_available{service_name=\"huzstudio-identity-public\"}) < 1",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-identity-public",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "Own database statistics are unavailable."
+          }
+        },
+        {
+          "alert": "HuzstudioNotReady",
+          "expr": "min(huzstudio_service_ready{service_name=\"huzstudio-identity-admin\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-admin\"}>time()-45)) < 1",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "Service readiness is unhealthy."
+          }
+        },
+        {
+          "alert": "HuzstudioTelemetryMissing",
+          "expr": "(time() - max(huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-admin\"}) > 120) or absent_over_time(huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-admin\"}[2m])",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "No process telemetry for at least two minutes."
+          }
+        },
+        {
+          "alert": "HuzstudioHighErrorRate",
+          "expr": "sum(rate(huzstudio_http_requests_total{service_name=\"huzstudio-identity-admin\",status=~\"5..\"}[5m])) / sum(rate(huzstudio_http_requests_total{service_name=\"huzstudio-identity-admin\"}[5m])) > 0.05",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "HTTP 5xx ratio exceeds 5% over five minutes."
+          }
+        },
+        {
+          "alert": "HuzstudioSlowRequests",
+          "expr": "histogram_quantile(0.95,sum by(le)(rate(huzstudio_http_duration_seconds_bucket{service_name=\"huzstudio-identity-admin\"}[5m]))) > 1",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "HTTP p95 exceeds one second."
+          }
+        },
+        {
+          "alert": "HuzstudioHighCpu",
+          "expr": "max(huzstudio_process_cpu_ratio{service_name=\"huzstudio-identity-admin\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-admin\"}>time()-45)) > 0.8",
+          "for": "2m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "Process CPU exceeds 80% of assigned processor capacity."
+          }
+        },
+        {
+          "alert": "HuzstudioHighMemory",
+          "expr": "max(huzstudio_process_memory_bytes{service_name=\"huzstudio-identity-admin\"} and on(service_instance_id) (huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-identity-admin\"}>time()-45)) > 1073741824",
+          "for": "5m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "warning"
+          },
+          "annotations": {
+            "summary": "Process working set exceeds 1 GiB."
+          }
+        },
+        {
+          "alert": "HuzstudioDatabaseUnavailable",
+          "expr": "min(huzstudio_database_available{service_name=\"huzstudio-identity-admin\"}) < 1",
+          "for": "1m",
+          "labels": {
+            "service_name": "huzstudio-identity-admin",
+            "severity": "critical"
+          },
+          "annotations": {
+            "summary": "Own database statistics are unavailable."
+          }
+        }
+      ]
+    }
+  ]
+}

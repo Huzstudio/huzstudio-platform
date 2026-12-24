@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.3.1</Version>
+    <Description>Safe Problem Details and trace responses for Huzstudio Minimal APIs.</Description>
+    <Authors>Huzstudio</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="../../docs/aspnetcore.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+</Project>

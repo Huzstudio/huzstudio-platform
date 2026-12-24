@@ -1,0 +1,16 @@
+[Unit]
+Description=Receive tested Suna documentation exports
+After=network.target
+
+[Service]
+User=suna-docs
+ExecStart=/usr/bin/python3 -B /usr/local/libexec/suna-docs-receive.py
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/suna-docs
+
+[Install]
+WantedBy=multi-user.target

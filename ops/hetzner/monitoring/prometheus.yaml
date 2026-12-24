@@ -1,0 +1,8 @@
+global:
+  evaluation_interval: 30s
+otlp:
+  promote_resource_attributes: [service.name, service.instance.id, service.version]
+storage:
+  tsdb:
+    out_of_order_time_window: 10m
+rule_files: [/etc/prometheus/alerts.yaml]

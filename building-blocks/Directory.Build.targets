@@ -1,0 +1,6 @@
+<Project>
+  <!-- Policy is deliberately explicit: SDK defaults must not silently relax audit failures. -->
+  <PropertyGroup>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1901;NU1902;NU1903;NU1904;NU1905</WarningsAsErrors>
+  </PropertyGroup>
+</Project>
