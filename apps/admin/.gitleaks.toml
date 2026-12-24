@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated Next.js runtime keys and dependency/build output are not source"
+paths = ['''(^|/)\.next/''', '''(^|/)node_modules/''', '''(^|/)test-results/''', '''(^|/)playwright-report/''']

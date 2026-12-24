@@ -1,0 +1,37 @@
+{
+  "name": "@huzstudio/suna-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint app scripts test next.config.ts",
+    "typecheck": "tsc --noEmit",
+    "generate": "node scripts/generate-catalog.mjs",
+    "prebuild": "pnpm generate",
+    "predev": "pnpm generate",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@huzstudio/suna-icons": "link:.suna-source/packages/suna-icons",
+    "@huzstudio/suna-themes": "link:.suna-source/packages/suna-themes",
+    "@huzstudio/suna-tokens": "link:.suna-source/packages/suna-tokens",
+    "@huzstudio/suna-ui": "link:.suna-source/packages/suna-ui",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "4.8.2"
+  },
+  "devDependencies": {
+    "@huzstudio/eslint-config": "link:.suna-source/packages/eslint-config",
+    "@huzstudio/typescript-config": "link:.suna-source/packages/typescript-config",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "typescript": "7.1.2",
+    "typescript-docgen": "npm:typescript@5.9.3"
+  },
+  "packageManager": "pnpm@10.34.10"
+}

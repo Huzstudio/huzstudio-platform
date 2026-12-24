@@ -1,0 +1,472 @@
+{
+  "Account ID": {
+    "tr": "Hesap kimliği",
+    "en": "Account ID",
+    "ru": "Идентификатор аккаунта"
+  },
+  "Already have an account?": {
+    "tr": "Zaten hesabınız var mı?",
+    "en": "Already have an account?",
+    "ru": "Уже есть аккаунт?"
+  },
+  "Already verified?": {
+    "tr": "E-postanızı doğruladınız mı?",
+    "en": "Already verified?",
+    "ru": "Уже подтвердили электронную почту?"
+  },
+  "Apple sign-in is not available yet": {
+    "tr": "Apple ile giriş henüz kullanılamıyor",
+    "en": "Apple sign-in is not available yet",
+    "ru": "Вход через Apple пока недоступен"
+  },
+  "Authentication Code": {
+    "tr": "Doğrulama kodu",
+    "en": "Authentication Code",
+    "ru": "Код подтверждения"
+  },
+  "Back to": {
+    "tr": "Geri dön:",
+    "en": "Back to",
+    "ru": "Вернуться к:"
+  },
+  "Can’t access your authenticator?": {
+    "tr": "Doğrulayıcı uygulamanıza erişemiyor musunuz?",
+    "en": "Can’t access your authenticator?",
+    "ru": "Нет доступа к приложению-аутентификатору?"
+  },
+  "Check your details and verification code, then try again. The link may have expired.": {
+    "tr": "Bilgilerinizi ve doğrulama kodunu kontrol edip tekrar deneyin. Bağlantının süresi dolmuş olabilir.",
+    "en": "Check your details and verification code, then try again. The link may have expired.",
+    "ru": "Проверьте данные и код подтверждения, затем попробуйте снова. Возможно, срок действия ссылки истёк."
+  },
+  "Check your email": {
+    "tr": "E-postanızı kontrol edin",
+    "en": "Check your email",
+    "ru": "Проверьте электронную почту"
+  },
+  "Complete the security verification before continuing.": {
+    "tr": "Devam etmeden önce güvenlik doğrulamasını tamamlayın.",
+    "en": "Complete the security verification before continuing.",
+    "ru": "Пройдите проверку безопасности, прежде чем продолжить."
+  },
+  "Confirm Email": {
+    "tr": "E-postayı doğrula",
+    "en": "Confirm Email",
+    "ru": "Подтвердить электронную почту"
+  },
+  "Confirm New Password": {
+    "tr": "Yeni şifreyi doğrulayın",
+    "en": "Confirm New Password",
+    "ru": "Повторите новый пароль"
+  },
+  "Confirm Password": {
+    "tr": "Şifreyi doğrulayın",
+    "en": "Confirm Password",
+    "ru": "Повторите пароль"
+  },
+  "Confirm your email": {
+    "tr": "E-postanızı doğrulayın",
+    "en": "Confirm your email",
+    "ru": "Подтвердите электронную почту"
+  },
+  "Confirm your new email address, then sign in again.": {
+    "tr": "Yeni e-posta adresinizi doğrulayın, ardından yeniden giriş yapın.",
+    "en": "Confirm your new email address, then sign in again.",
+    "ru": "Подтвердите новый адрес электронной почты, затем войдите снова."
+  },
+  "Continue with Apple": {
+    "tr": "Apple ile devam et",
+    "en": "Continue with Apple",
+    "ru": "Продолжить через Apple"
+  },
+  "Continue with Google": {
+    "tr": "Google ile devam et",
+    "en": "Continue with Google",
+    "ru": "Продолжить через Google"
+  },
+  "Create Account": {
+    "tr": "Hesap oluştur",
+    "en": "Create Account",
+    "ru": "Создать аккаунт"
+  },
+  "Create a new password to secure your Huzstudio account.": {
+    "tr": "Huzstudio hesabınızı korumak için yeni bir şifre oluşturun.",
+    "en": "Create a new password to secure your Huzstudio account.",
+    "ru": "Создайте новый пароль для защиты аккаунта Huzstudio."
+  },
+  "Create account": {
+    "tr": "Hesap oluştur",
+    "en": "Create account",
+    "ru": "Создать аккаунт"
+  },
+  "Create your": {
+    "tr": "Oluşturun:",
+    "en": "Create your",
+    "ru": "Создайте свой"
+  },
+  "Don't have an account?": {
+    "tr": "Hesabınız yok mu?",
+    "en": "Don't have an account?",
+    "ru": "Ещё нет аккаунта?"
+  },
+  "Email address": {
+    "tr": "E-posta adresi",
+    "en": "Email address",
+    "ru": "Адрес электронной почты"
+  },
+  "Email": {
+    "tr": "E-posta",
+    "en": "Email",
+    "ru": "Электронная почта"
+  },
+  "Password": {
+    "tr": "Şifre",
+    "en": "Password",
+    "ru": "Пароль"
+  },
+  "Enter a valid authentication code.": {
+    "tr": "Geçerli bir doğrulama kodu girin.",
+    "en": "Enter a valid authentication code.",
+    "ru": "Введите действительный код подтверждения."
+  },
+  "Enter a valid email address.": {
+    "tr": "Geçerli bir e-posta adresi girin.",
+    "en": "Enter a valid email address.",
+    "ru": "Введите действительный адрес электронной почты."
+  },
+  "Enter one of your recovery codes to securely access your Huzstudio account.": {
+    "tr": "Huzstudio hesabınıza güvenle erişmek için kurtarma kodlarınızdan birini girin.",
+    "en": "Enter one of your recovery codes to securely access your Huzstudio account.",
+    "ru": "Введите один из кодов восстановления, чтобы безопасно войти в аккаунт Huzstudio."
+  },
+  "Enter the 6-digit code from your authenticator app to securely sign in.": {
+    "tr": "Güvenle giriş yapmak için doğrulayıcı uygulamanızdaki 6 haneli kodu girin.",
+    "en": "Enter the 6-digit code from your authenticator app to securely sign in.",
+    "ru": "Для безопасного входа введите 6-значный код из приложения-аутентификатора."
+  },
+  "Enter your email address to receive a new verification link.": {
+    "tr": "Yeni bir doğrulama bağlantısı almak için e-posta adresinizi girin.",
+    "en": "Enter your email address to receive a new verification link.",
+    "ru": "Введите адрес электронной почты, чтобы получить новую ссылку для подтверждения."
+  },
+  "Enter your email address to reset your password.": {
+    "tr": "Şifrenizi sıfırlamak için e-posta adresinizi girin.",
+    "en": "Enter your email address to reset your password.",
+    "ru": "Введите адрес электронной почты для сброса пароля."
+  },
+  "Enter your first and last name (up to 100 characters each).": {
+    "tr": "Adınızı ve soyadınızı girin (her biri en fazla 100 karakter).",
+    "en": "Enter your first and last name (up to 100 characters each).",
+    "ru": "Введите имя и фамилию (не более 100 символов в каждом поле)."
+  },
+  "Enter your new password": {
+    "tr": "Yeni şifrenizi girin",
+    "en": "Enter your new password",
+    "ru": "Введите новый пароль"
+  },
+  "Enter your password": {
+    "tr": "Şifrenizi girin",
+    "en": "Enter your password",
+    "ru": "Введите пароль"
+  },
+  "Enter your password (up to 128 characters).": {
+    "tr": "Şifrenizi girin (en fazla 128 karakter).",
+    "en": "Enter your password (up to 128 characters).",
+    "ru": "Введите пароль (не более 128 символов)."
+  },
+  "First Name": {
+    "tr": "Ad",
+    "en": "First Name",
+    "ru": "Имя"
+  },
+  "Forgot password?": {
+    "tr": "Şifrenizi mi unuttunuz?",
+    "en": "Forgot password?",
+    "ru": "Забыли пароль?"
+  },
+  "Forgot your password?": {
+    "tr": "Şifrenizi mi unuttunuz?",
+    "en": "Forgot your password?",
+    "ru": "Забыли пароль?"
+  },
+  "Get started with Huzstudio.": {
+    "tr": "Huzstudio kullanmaya başlayın.",
+    "en": "Get started with Huzstudio.",
+    "ru": "Начните пользоваться Huzstudio."
+  },
+  "Google sign-in is not available yet": {
+    "tr": "Google ile giriş henüz kullanılamıyor",
+    "en": "Google sign-in is not available yet",
+    "ru": "Вход через Google пока недоступен"
+  },
+  "Have access to your authenticator?": {
+    "tr": "Doğrulayıcı uygulamanıza erişebiliyor musunuz?",
+    "en": "Have access to your authenticator?",
+    "ru": "Есть доступ к приложению-аутентификатору?"
+  },
+  "If an account exists with this email address,": {
+    "tr": "Bu e-posta adresiyle bir hesap varsa",
+    "en": "If an account exists with this email address,",
+    "ru": "Если аккаунт с этим адресом электронной почты существует,"
+  },
+  "Last Name": {
+    "tr": "Soyad",
+    "en": "Last Name",
+    "ru": "Фамилия"
+  },
+  "Manage your contacts, all in one place.": {
+    "tr": "Huzstudio hesabınıza tek yerden erişin.",
+    "en": "Manage your contacts, all in one place.",
+    "ru": "Доступ к аккаунту Huzstudio в одном месте."
+  },
+  "New Password": {
+    "tr": "Yeni şifre",
+    "en": "New Password",
+    "ru": "Новый пароль"
+  },
+  "Open a valid email link or enter the account ID and verification code from your message.": {
+    "tr": "Geçerli bir e-posta bağlantısı açın veya mesajınızdaki hesap kimliği ve doğrulama kodunu girin.",
+    "en": "Open a valid email link or enter the account ID and verification code from your message.",
+    "ru": "Откройте действительную ссылку из письма или введите идентификатор аккаунта и код подтверждения из сообщения."
+  },
+  "Open the verification link in your email, then enter your password to complete verification.": {
+    "tr": "E-postanızdaki doğrulama bağlantısını açın, ardından doğrulamayı tamamlamak için şifrenizi girin.",
+    "en": "Open the verification link in your email, then enter your password to complete verification.",
+    "ru": "Откройте ссылку для подтверждения из письма и введите пароль, чтобы завершить подтверждение."
+  },
+  "Password updated": {
+    "tr": "Şifre güncellendi",
+    "en": "Password updated",
+    "ru": "Пароль обновлён"
+  },
+  "Please check your inbox.": {
+    "tr": "Lütfen gelen kutunuzu kontrol edin.",
+    "en": "Please check your inbox.",
+    "ru": "Проверьте папку «Входящие»."
+  },
+  "Please wait…": {
+    "tr": "Lütfen bekleyin…",
+    "en": "Please wait…",
+    "ru": "Подождите…"
+  },
+  "Preparing security verification…": {
+    "tr": "Güvenlik doğrulaması hazırlanıyor…",
+    "en": "Preparing security verification…",
+    "ru": "Подготовка проверки безопасности…"
+  },
+  "Re-enter your new password": {
+    "tr": "Yeni şifrenizi tekrar girin",
+    "en": "Re-enter your new password",
+    "ru": "Повторите новый пароль"
+  },
+  "Re-enter your password": {
+    "tr": "Şifrenizi tekrar girin",
+    "en": "Re-enter your password",
+    "ru": "Повторите пароль"
+  },
+  "Recovery Code": {
+    "tr": "Kurtarma kodu",
+    "en": "Recovery Code",
+    "ru": "Код восстановления"
+  },
+  "Request a New Reset Link": {
+    "tr": "Yeni sıfırlama bağlantısı iste",
+    "en": "Request a New Reset Link",
+    "ru": "Запросить новую ссылку для сброса"
+  },
+  "Request a new verification link": {
+    "tr": "Yeni doğrulama bağlantısı iste",
+    "en": "Request a new verification link",
+    "ru": "Запросить новую ссылку для подтверждения"
+  },
+  "Resend verification email": {
+    "tr": "Doğrulama e-postasını yeniden gönder",
+    "en": "Resend verification email",
+    "ru": "Повторно отправить письмо с подтверждением"
+  },
+  "Reset Password": {
+    "tr": "Şifreyi sıfırla",
+    "en": "Reset Password",
+    "ru": "Сбросить пароль"
+  },
+  "Security verification is unavailable.": {
+    "tr": "Güvenlik doğrulamasına ulaşılamıyor.",
+    "en": "Security verification is unavailable.",
+    "ru": "Проверка безопасности недоступна."
+  },
+  "Send Reset Link": {
+    "tr": "Sıfırlama bağlantısı gönder",
+    "en": "Send Reset Link",
+    "ru": "Отправить ссылку для сброса"
+  },
+  "Service unavailable": {
+    "tr": "Hizmete ulaşılamıyor",
+    "en": "Service unavailable",
+    "ru": "Сервис недоступен"
+  },
+  "Set a new password": {
+    "tr": "Yeni bir şifre belirleyin",
+    "en": "Set a new password",
+    "ru": "Задайте новый пароль"
+  },
+  "Sign In": {
+    "tr": "Giriş yap",
+    "en": "Sign In",
+    "ru": "Войти"
+  },
+  "Sign up with Apple": {
+    "tr": "Apple ile kaydol",
+    "en": "Sign up with Apple",
+    "ru": "Зарегистрироваться через Apple"
+  },
+  "Sign up with Google": {
+    "tr": "Google ile kaydol",
+    "en": "Sign up with Google",
+    "ru": "Зарегистрироваться через Google"
+  },
+  "Start again from the sign-in page.": {
+    "tr": "Giriş sayfasından tekrar başlayın.",
+    "en": "Start again from the sign-in page.",
+    "ru": "Начните заново со страницы входа."
+  },
+  "The authentication service is unavailable. Please try again.": {
+    "tr": "Kimlik doğrulama hizmetine ulaşılamıyor. Lütfen tekrar deneyin.",
+    "en": "The authentication service is unavailable. Please try again.",
+    "ru": "Сервис аутентификации недоступен. Попробуйте снова."
+  },
+  "The email, password or authentication code is invalid. Verify your email before signing in.": {
+    "tr": "E-posta, şifre veya doğrulama kodu geçersiz. Giriş yapmadan önce e-postanızı doğrulayın.",
+    "en": "The email, password or authentication code is invalid. Verify your email before signing in.",
+    "ru": "Недействительная электронная почта, пароль или код подтверждения. Подтвердите почту перед входом."
+  },
+  "The passwords do not match.": {
+    "tr": "Şifreler eşleşmiyor.",
+    "en": "The passwords do not match.",
+    "ru": "Пароли не совпадают."
+  },
+  "This verification link is invalid or has expired. Request a new link to verify your email address.": {
+    "tr": "Bu doğrulama bağlantısı geçersiz veya süresi dolmuş. E-posta adresinizi doğrulamak için yeni bir bağlantı isteyin.",
+    "en": "This verification link is invalid or has expired. Request a new link to verify your email address.",
+    "ru": "Ссылка для подтверждения недействительна или просрочена. Запросите новую ссылку для подтверждения адреса электронной почты."
+  },
+  "Too many attempts. Please wait before trying again.": {
+    "tr": "Çok fazla deneme yaptınız. Tekrar denemeden önce biraz bekleyin.",
+    "en": "Too many attempts. Please wait before trying again.",
+    "ru": "Слишком много попыток. Подождите немного перед повторной попыткой."
+  },
+  "Try again": {
+    "tr": "Tekrar dene",
+    "en": "Try again",
+    "ru": "Повторить"
+  },
+  "Two-factor authentication": {
+    "tr": "İki adımlı doğrulama",
+    "en": "Two-factor authentication",
+    "ru": "Двухфакторная аутентификация"
+  },
+  "Use a password between 15 and 128 characters.": {
+    "tr": "15 ile 128 karakter arasında bir şifre kullanın.",
+    "en": "Use a password between 15 and 128 characters.",
+    "ru": "Используйте пароль длиной от 15 до 128 символов."
+  },
+  "Use a recovery code": {
+    "tr": "Kurtarma kodu kullan",
+    "en": "Use a recovery code",
+    "ru": "Использовать код восстановления"
+  },
+  "Use authentication code": {
+    "tr": "Doğrulama kodu kullan",
+    "en": "Use authentication code",
+    "ru": "Использовать код подтверждения"
+  },
+  "Verification code": {
+    "tr": "Doğrulama kodu",
+    "en": "Verification code",
+    "ru": "Код подтверждения"
+  },
+  "Verification link expired": {
+    "tr": "Doğrulama bağlantısının süresi doldu",
+    "en": "Verification link expired",
+    "ru": "Срок действия ссылки для подтверждения истёк"
+  },
+  "Verify Email": {
+    "tr": "E-postayı doğrula",
+    "en": "Verify Email",
+    "ru": "Подтвердить электронную почту"
+  },
+  "Verify and Sign In": {
+    "tr": "Doğrula ve giriş yap",
+    "en": "Verify and Sign In",
+    "ru": "Подтвердить и войти"
+  },
+  "Verify your email address": {
+    "tr": "E-posta adresinizi doğrulayın",
+    "en": "Verify your email address",
+    "ru": "Подтвердите адрес электронной почты"
+  },
+  "We couldn't verify your session. Please try again.": {
+    "tr": "Oturumunuzu doğrulayamadık. Lütfen tekrar deneyin.",
+    "en": "We couldn't verify your session. Please try again.",
+    "ru": "Не удалось подтвердить сеанс. Попробуйте снова."
+  },
+  "We've sent a verification link to your email address. Please check your inbox to continue.": {
+    "tr": "E-posta adresinize bir doğrulama bağlantısı gönderdik. Devam etmek için gelen kutunuzu kontrol edin.",
+    "en": "We've sent a verification link to your email address. Please check your inbox to continue.",
+    "ru": "Мы отправили ссылку для подтверждения на вашу электронную почту. Чтобы продолжить, проверьте папку «Входящие»."
+  },
+  "Welcome to Huzstudio": {
+    "tr": "Huzstudio’ya hoş geldiniz",
+    "en": "Welcome to Huzstudio",
+    "ru": "Добро пожаловать в Huzstudio"
+  },
+  "Your account is ready": {
+    "tr": "Hesabınız hazır",
+    "en": "Your account is ready",
+    "ru": "Ваш аккаунт готов"
+  },
+  "Your email address has been verified successfully. You can now sign in to Huzstudio.": {
+    "tr": "E-posta adresiniz doğrulandı. Artık Huzstudio’ya giriş yapabilirsiniz.",
+    "en": "Your email address has been verified successfully. You can now sign in to Huzstudio.",
+    "ru": "Адрес электронной почты успешно подтверждён. Теперь вы можете войти в Huzstudio."
+  },
+  "Your password has been reset. You can now sign in to Huzstudio with your new password.": {
+    "tr": "Şifreniz sıfırlandı. Artık yeni şifrenizle Huzstudio’ya giriş yapabilirsiniz.",
+    "en": "Your password has been reset. You can now sign in to Huzstudio with your new password.",
+    "ru": "Пароль сброшен. Теперь вы можете войти в Huzstudio с новым паролем."
+  },
+  "Your request could not be verified. Refresh this page and try again.": {
+    "tr": "İsteğiniz doğrulanamadı. Sayfayı yenileyip tekrar deneyin.",
+    "en": "Your request could not be verified. Refresh this page and try again.",
+    "ru": "Не удалось подтвердить запрос. Обновите страницу и попробуйте снова."
+  },
+  "or continue with": {
+    "tr": "veya şununla devam edin",
+    "en": "or continue with",
+    "ru": "или продолжите через"
+  },
+  "or sign up with": {
+    "tr": "veya şununla kaydolun",
+    "en": "or sign up with",
+    "ru": "или зарегистрируйтесь через"
+  },
+  "successfully": {
+    "tr": "başarıyla",
+    "en": "successfully",
+    "ru": "успешно"
+  },
+  "we've sent a password reset link.": {
+    "tr": "şifre sıfırlama bağlantısı gönderdik.",
+    "en": "we've sent a password reset link.",
+    "ru": "мы отправили ссылку для сброса пароля."
+  },
+  "Create your account": {
+    "tr": "Hesabınızı oluşturun",
+    "en": "Create your account",
+    "ru": "Создайте свой аккаунт"
+  },
+  "Password updated successfully": {
+    "tr": "Şifreniz güncellendi",
+    "en": "Password updated successfully",
+    "ru": "Пароль успешно обновлён"
+  }
+}

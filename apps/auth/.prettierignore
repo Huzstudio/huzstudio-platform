@@ -1,0 +1,11 @@
+.next
+node_modules
+package-lock.json
+next-env.d.ts
+
+.next-dev
+src/app/(auth)/forgot-password/page 2.tsx
+src/app/(auth)/layout 2.tsx
+src/app/(auth)/register/page 2.tsx
+src/app/(auth)/reset-password/page 2.tsx
+src/app/(auth)/verify-email/page 2.tsx

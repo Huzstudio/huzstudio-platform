@@ -1,0 +1,9 @@
+{
+  "sourceRepository": "https://github.com/Huzstudio/huzstudio-platform",
+  "sourceCommit": "e6669600c38dde3fb38db4b4f2edfc46f473dcd0",
+  "sourcePath": "building-blocks",
+  "packages": {
+    "Huzstudio.AspNetCore.0.3.1.nupkg": "f002dfcfc41bd8ec1b234e5ae5fc2386f9e1d8dd7c22b2999a072cbe1b37634e89d077ef0d3668537028151518c53445436183e456989f97830e5f14e2915212",
+    "Huzstudio.Observability.0.1.1.nupkg": "c5982bfdfcf3d549018c20698777e78f0833c6cf248c5b3435982a64b3752e461930709df0343a07adc6382450f3c8f4c4029c47fadaecc60fe8f6180bdfee5f"
+  }
+}

@@ -1,0 +1,142 @@
+name: Suna documentation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/suna/**'
+      - '.github/workflows/suna-docs.yml'
+concurrency:
+  group: suna-documentation
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  revision:
+    runs-on: ubuntu-24.04
+    outputs:
+      build: ${{ steps.revision.outputs.build }}
+      source: ${{ steps.revision.outputs.source }}
+      docs: ${{ steps.revision.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(git ls-remote https://github.com/Huzstudio/suna.git refs/heads/main | cut -f1)
+          [[ "$source" =~ ^[0-9a-f]{40}$ ]]
+          docs=$(git rev-parse HEAD:apps/suna)
+          if git ls-remote --exit-code origin refs/heads/suna-docs-published >/dev/null; then
+            git fetch --no-tags origin refs/heads/suna-docs-published
+            if git show FETCH_HEAD:release.json | jq -e --arg s "$source" --arg d "$docs" '.sunaRevision==$s and .docsTree==$d' >/dev/null; then
+              echo 'The current Suna documentation is published.'
+              exit 0
+            fi
+          fi
+          checks=$(gh api "repos/Huzstudio/suna/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=$source")
+          if ! jq -e --arg s "$source" '.workflow_runs[0] | .head_sha==$s and .conclusion=="success"' <<< "$checks" >/dev/null; then
+            echo 'Waiting for Suna CI to pass on the current main commit.'
+            exit 0
+          fi
+          {
+            echo "source=$source"
+            echo "docs=$docs"
+            echo 'build=true'
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: revision
+    if: needs.revision.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/suna
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Huzstudio/suna
+          ref: ${{ needs.revision.outputs.source }}
+          path: apps/suna/.suna-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10.34.10'
+          package_json_file: apps/suna/package.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pnpm --dir .suna-source install --frozen-lockfile
+      - run: pnpm --dir .suna-source build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: suna-site
+          path: apps/suna/out/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [revision, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      SUNA_REVISION: ${{ needs.revision.outputs.source }}
+      DOCS_TREE: ${{ needs.revision.outputs.docs }}
+      DEPLOY_TOKEN: ${{ secrets.SUNA_DOCS_DEPLOY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: suna-site
+          path: ${{ runner.temp }}/suna-site
+      - name: Publish the tested static export
+        shell: bash
+        run: |
+          # A newer source or site revision will be handled by the next scheduled run.
+          test "$(git ls-remote https://github.com/Huzstudio/suna.git refs/heads/main | cut -f1)" = "$SUNA_REVISION" || exit 0
+          git fetch --no-tags origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD:apps/suna)" = "$DOCS_TREE" || exit 0
+          test -s "$RUNNER_TEMP/suna-site/index.html"
+          test -s "$RUNNER_TEMP/suna-site/components/button/index.html"
+          test -z "$(find "$RUNNER_TEMP/suna-site" -type l -print -quit)"
+          if git ls-remote --exit-code origin refs/heads/suna-docs-published >/dev/null; then
+            git fetch --no-tags origin refs/heads/suna-docs-published
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan suna-docs-published
+          fi
+          payload=$(mktemp -d)
+          mv "$RUNNER_TEMP/suna-site" "$payload/site"
+          jq -n --arg source "$SUNA_REVISION" --arg docs "$DOCS_TREE" \
+            --arg platform "$GITHUB_SHA" '{sunaRevision:$source,docsTree:$docs,platformRevision:$platform}' > "$payload/release.json"
+          tar -C "$payload" -czf "$payload/site.tar.gz" site release.json
+          test -n "$DEPLOY_TOKEN"
+          curl --fail --silent --show-error --retry 2 --max-time 60 \
+            --header "Authorization: Bearer $DEPLOY_TOKEN" --header 'Content-Type: application/gzip' \
+            --data-binary @"$payload/site.tar.gz" https://suna.huzstudio.com/_deploy/suna \
+            | jq -e --arg sha "$SUNA_REVISION" '.sunaRevision==$sha' >/dev/null
+          cp "$payload/release.json" release.json
+          git add -- release.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish Suna documentation for ${SUNA_REVISION:0:12}"
+          git push origin HEAD:refs/heads/suna-docs-published

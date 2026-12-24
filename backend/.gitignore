@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+artifacts/
+.DS_Store
+.env
+*.user
+
+.env.*
+!.env.example
+!.env.*.example
+
+**/__pycache__/

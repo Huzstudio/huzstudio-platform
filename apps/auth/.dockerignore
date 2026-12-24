@@ -1,0 +1,25 @@
+.git
+node_modules
+.next
+.next-dev
+out
+build
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+test-results
+playwright-report
+src/app/(auth)/forgot-password/page 2.tsx
+src/app/(auth)/layout 2.tsx
+src/app/(auth)/register/page 2.tsx
+src/app/(auth)/reset-password/page 2.tsx
+src/app/(auth)/verify-email/page 2.tsx
+.private
+private
+*.pem
+*.pfx
+*.p12
+*.key

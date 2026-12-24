@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+artifacts/
+.git/
+**/__pycache__/
+.env
+.env.*
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/*.pfx
+**/*.p12
+**/*.key

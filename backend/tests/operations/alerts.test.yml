@@ -1,0 +1,58 @@
+{
+  "rule_files": [
+    "/otel-lgtm/huzstudio-alerts.yml"
+  ],
+  "evaluation_interval": "30s",
+  "tests": [
+    {
+      "interval": "30s",
+      "input_series": [
+        {
+          "series": "huzstudio_process_cpu_ratio{service_name=\"huzstudio-platform-api\",service_instance_id=\"rule-test\"}",
+          "values": "0.9x12"
+        },
+        {
+          "series": "huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\",service_instance_id=\"rule-test\"}",
+          "values": "0+30x12"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "3m",
+          "alertname": "HuzstudioHighCpu",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "service_name": "huzstudio-platform-api",
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Process CPU exceeds 80% of assigned processor capacity."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval": "30s",
+      "input_series": [
+        {
+          "series": "huzstudio_process_cpu_ratio{service_name=\"huzstudio-platform-api\",service_instance_id=\"rule-test\"}",
+          "values": "0.9x12"
+        },
+        {
+          "series": "huzstudio_process_sample_timestamp_seconds{service_name=\"huzstudio-platform-api\",service_instance_id=\"rule-test\"}",
+          "values": "0x12"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "3m",
+          "alertname": "HuzstudioHighCpu",
+          "exp_alerts": []
+        }
+      ]
+    }
+  ]
+}

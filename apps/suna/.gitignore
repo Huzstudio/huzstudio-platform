@@ -1,0 +1,7 @@
+.suna-source/
+.next/
+node_modules/
+out/
+next-env.d.ts
+*.tsbuildinfo
+app/catalog.json

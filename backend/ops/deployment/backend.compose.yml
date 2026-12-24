@@ -1,0 +1,66 @@
+# Production template only. Provision separate DB runtime users, HTTPS and private files first.
+# All settings and secrets live in explicit operator-owned env files outside Git.
+services:
+  public:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: Huzstudio.Platform.Identity.PublicApi
+    env_file: ${PUBLIC_ENV_FILE:?Set an absolute private public API env file}
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ASPNETCORE_URLS: https://+:8443
+    volumes:
+      - ${PUBLIC_PRIVATE_DIRECTORY:?Set public private directory}:/private
+    ports:
+      - "127.0.0.1:8441:8443"
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1
+  admin:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: Huzstudio.Platform.Identity.AdminApi
+    env_file: ${ADMIN_ENV_FILE:?Set an absolute private admin API env file}
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ASPNETCORE_URLS: https://+:8443
+    volumes:
+      - ${ADMIN_PRIVATE_DIRECTORY:?Set admin private directory}:/private
+    ports:
+      - "127.0.0.1:8442:8443"
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1
+  platform:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: Huzstudio.Platform.Api
+    env_file: ${PLATFORM_ENV_FILE:?Set an absolute private platform API env file}
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ASPNETCORE_URLS: https://+:8443
+    volumes:
+      - ${PLATFORM_PRIVATE_DIRECTORY:?Set organization private directory}:/private
+    ports:
+      - "127.0.0.1:8440:8443"
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1

@@ -1,0 +1,24 @@
+# Local development only. This all-in-one image is not a production telemetry topology.
+services:
+  telemetry:
+    image: grafana/otel-lgtm@sha256:75cdf892daffadf3763ef61c16a6d7f8586216fce0b40bba7874a0b053121084
+    ports:
+      - "127.0.0.1:${GRAFANA_LOCAL_PORT:-3030}:3000"
+      - "127.0.0.1:${OTLP_LOCAL_PORT:-4318}:4318"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: "http://localhost:${GRAFANA_LOCAL_PORT:-3030}"
+    volumes:
+      - ./prometheus.yml:/otel-lgtm/prometheus.yaml:ro
+      - ./alerts.yml:/otel-lgtm/huzstudio-alerts.yml:ro
+      - telemetry-data:/data
+      - ./provisioning/dashboards:/otel-lgtm/grafana/conf/provisioning/dashboards:ro
+      - ./huzstudio-overview.json:/otel-lgtm/dashboards/huzstudio-overview.json:ro
+    mem_limit: 2g
+    cpus: 2
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  telemetry-data:

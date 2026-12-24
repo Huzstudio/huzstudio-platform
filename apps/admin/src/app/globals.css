@@ -1,0 +1,42 @@
+@import '@cloudflare/kumo/styles/tailwind';
+@import 'tailwindcss';
+@source "../../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+a,
+button,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--color-kumo-ring);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--color-kumo-tint);
+}
+.huzstudio-logo-mark {
+  background-color: var(--text-color-kumo-brand);
+  mask-image: url('/huzstudio-logo-white.svg');
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-image: url('/huzstudio-logo-white.svg');
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+[data-mode='dark'] .huzstudio-logo-mark {
+  background-color: var(--text-color-kumo-default);
+}

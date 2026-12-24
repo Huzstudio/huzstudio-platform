@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+:root {
+  --text: #2c2c2e;
+  --muted: #85858b;
+  --border: #d2d2d7;
+  --surface: #e8e8ed;
+  --accent: #0088ff;
+  --accent-hover: #0073dc;
+}
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button:not(:disabled),
+input[type='file'] {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

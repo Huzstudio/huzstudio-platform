@@ -1,0 +1,16 @@
+**
+!global.json
+!Directory.Build.props
+!Directory.Build.targets
+!Directory.Packages.props
+!NuGet.Config
+!vendor/
+!vendor/nuget/
+!vendor/nuget/*.nupkg
+!src/
+!src/**
+**/bin
+**/obj
+!ops/
+!ops/deployment/
+!ops/deployment/start-backend.sh
