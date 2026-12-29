@@ -3,14 +3,16 @@ import { notFound } from "next/navigation";
 import { defaults } from "./defaults";
 import type { Lang } from "./copy";
 
-export const content = cache(async (lang: Lang) => {
-  if (!["tr", "en", "ru"].includes(lang)) notFound();
-  const result = {
-    ...structuredClone(defaults(lang)),
-    posts: [] as { slug: string; title: string; body: string; image: string }[],
-  };
-  const origin = process.env.STUDIO_CONTENT_ORIGIN;
-  if (!origin) return result;
+type Values = Record<string, string>;
+type Snapshot = { expires: number; data: Promise<Values> };
+
+// Route bundles share the same three language snapshots in the server process.
+const runtime = globalThis as typeof globalThis & {
+  studioSnapshots?: Map<Lang, Snapshot>;
+};
+const snapshots = (runtime.studioSnapshots ??= new Map<Lang, Snapshot>());
+
+async function readPublished(origin: string, lang: Lang) {
   const response = await fetch(
     new URL("/admin/v1/studio/published/" + lang, origin),
     {
@@ -20,7 +22,32 @@ export const content = cache(async (lang: Lang) => {
     },
   );
   if (!response.ok) throw Error("Studio content unavailable");
-  const values: Record<string, string> = await response.json();
+  return (await response.json()) as Values;
+}
+
+function published(origin: string, lang: Lang) {
+  if (process.env.NODE_ENV !== "production") return readPublished(origin, lang);
+  const previous = snapshots.get(lang);
+  if (previous && previous.expires > Date.now()) return previous.data;
+
+  // Share concurrent refreshes and keep serving the last successful publication.
+  const data = readPublished(origin, lang).catch(() => {
+    console.warn("Studio content refresh failed", lang);
+    return previous?.data ?? {};
+  });
+  snapshots.set(lang, { expires: Date.now() + 15000, data });
+  return data;
+}
+
+export const content = cache(async (lang: Lang) => {
+  if (!["tr", "en", "ru"].includes(lang)) notFound();
+  const result = {
+    ...structuredClone(defaults(lang)),
+    posts: [] as { slug: string; title: string; body: string; image: string }[],
+  };
+  const origin = process.env.STUDIO_CONTENT_ORIGIN;
+  if (!origin) return result;
+  const values = await published(origin, lang);
   function apply(group: object, prefix = "") {
     for (const [key, original] of Object.entries(group)) {
       const path = prefix ? prefix + "." + key : key;
