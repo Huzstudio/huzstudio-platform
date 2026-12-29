@@ -156,8 +156,6 @@ export async function Footer({ lang }: { lang: Lang }) {
             <a href={root + "/developers"}>{c.nav[1]}</a>
           </b>
           <a href={links.github}>{site.labels[2]} ↗</a>
-          <a href={links.suna}>{site.labels[0]} ↗</a>
-          <a href={links.nuget}>{site.labels[5]} ↗</a>
         </div>
       </footer>
     </>

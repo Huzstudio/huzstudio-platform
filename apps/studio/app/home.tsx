@@ -107,20 +107,12 @@ export function Header({ c, lang }: { c: Content; lang: string }) {
               </>,
             )}
 
-            {dropdown(
-              "developers",
-              c.nav[1],
-              <>
-                <a href={root + "/developers"}>{discovery.resources}</a>
-                <a href={links.github}>{site.labels[2]} ↗</a>
-                <a href={links.suna}>
-                  {site.labels[0]} {site.labels[9]} ↗
-                </a>
-                <a href={links.nuget}>
-                  {site.labels[4]} · {site.labels[5]} ↗
-                </a>
-              </>,
-            )}
+            <a
+              href={root + "/developers"}
+              aria-current={path === root + "/developers" ? "page" : undefined}
+            >
+              {c.nav[1]}
+            </a>
             {dropdown(
               "resources",
               c.resources,
