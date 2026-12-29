@@ -7,6 +7,7 @@ export const guides = [
   { title: "Quick Start", href: "/quick-start" },
   { title: "Architecture", href: "/architecture" },
 ];
+const changelog = { title: "Changelog", href: "/changelog" };
 export const topics = ["Colors", "Typography", "Spacing", "Radius", "Icons"];
 export const foundations = topics.map((title) => ({
   title,
@@ -38,12 +39,12 @@ export const groups = componentGroups.map(({ title, items }) => ({
   items: items.filter(({ href }) => !href.includes("#")),
 }));
 export const sidebarGroups = [
-  { title: "Getting Started", items: guides },
+  { title: "Getting Started", items: [...guides, changelog] },
   { title: "Foundations", items: foundations },
 ];
 export const sidebarComponentGroups = componentGroups;
 export const index = [
-  ...guides.map((item) => ({ ...item, section: "Getting Started" })),
+  ...[...guides, changelog].map((item) => ({ ...item, section: "Getting Started" })),
   ...foundations.map((item) => ({ ...item, section: "Foundations" })),
   ...catalog.map((c) => ({
     title: c.name,
