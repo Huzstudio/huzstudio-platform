@@ -20,37 +20,55 @@ export default async function Guide({ params }: Props) {
       <Article
         group="Getting Started"
         title="Installation"
-        summary="Install the Suna workspace and run the documentation locally."
+        summary="Install Suna from npm and set up the shared styles in your React application."
         sections={[
           [
-            "Workspace",
+            "Install packages",
             <>
               <p>
-                Use Node.js 24.24.0 and pnpm 10.34.10 in the Suna repository. Python 3.12 or newer
-                is used to generate icons.
+                Suna UI requires <code>react</code> and <code>react-dom</code> at version{" "}
+                <code>^19.3.1</code>. From your application directory, install the component,
+                theme, and token packages.
               </p>
-              <Snippet language="shellscript" code="pnpm install --frozen-lockfile" />
+              <Snippet
+                language="shellscript"
+                code="npm install @huzstudio/suna-ui @huzstudio/suna-themes @huzstudio/suna-tokens"
+              />
+              <p>
+                For pnpm projects, use the same packages with <code>pnpm add</code>.
+              </p>
+              <Snippet
+                language="shellscript"
+                code="pnpm add @huzstudio/suna-ui @huzstudio/suna-themes @huzstudio/suna-tokens"
+              />
             </>,
           ],
           [
-            "Build packages",
+            "Optional icons",
             <>
-              <p>Build the Suna workspace packages before using their exports locally.</p>
-              <Snippet language="shellscript" code="pnpm build" />
+              <p>
+                Install <a href="https://www.npmjs.com/package/@huzstudio/suna-icons">Suna Icons</a>{" "}
+                if your application or a component example imports icons.
+              </p>
+              <Snippet language="shellscript" code="npm install @huzstudio/suna-icons" />
             </>,
           ],
           [
             "Global styles",
             <>
               <p>
-                Import styles once in the root layout. Load token values first, then the theme,
-                followed by component styles.
+                Import styles once in your application entry point or root layout. Load token
+                values first, then the theme, followed by component styles.
               </p>
               <Snippet
                 code={
                   'import "@huzstudio/suna-tokens/tokens.css";\nimport "@huzstudio/suna-themes/theme.css";\nimport "@huzstudio/suna-ui/styles.css";'
                 }
               />
+              <p>
+                Set <code>data-theme="light"</code> or <code>data-theme="dark"</code> on{" "}
+                <code>&lt;html&gt;</code> to select a fixed theme.
+              </p>
             </>,
           ],
           [
@@ -59,8 +77,8 @@ export default async function Guide({ params }: Props) {
               <p>To use the optional self-hosted fonts, load them from your global CSS.</p>
               <Snippet language="css" code={'@import "@huzstudio/suna-themes/css/fonts";'} />
               <p>
-                Wrap the application in a theme provider so overlays such as Combobox can inherit
-                the active theme when rendered in a portal.
+                Render the provider around your application content to support theme preferences
+                and carry scoped themes into overlays rendered in a portal.
               </p>
               <Snippet
                 code={
@@ -93,11 +111,17 @@ export default async function Guide({ params }: Props) {
           ],
           [
             "Usage",
-            <Snippet
-              code={
-                'import { Button, Field, Input } from "@huzstudio/suna-ui";\n\nexport function NameForm() {\n  return (\n    <form action="#preview">\n      <Field label="Name">\n        <Input required placeholder="Alex" />\n      </Field>\n      <Button type="submit">Continue</Button>\n    </form>\n  );\n}'
-              }
-            />,
+            <>
+              <p>
+                Follow the <Link href="/installation">installation guide</Link> to install Suna and
+                load its styles, then add this form to your application.
+              </p>
+              <Snippet
+                code={
+                  'import { Button, Field, Input } from "@huzstudio/suna-ui";\n\nexport function NameForm() {\n  return (\n    <form action="#preview">\n      <Field label="Name">\n        <Input required placeholder="Alex" />\n      </Field>\n      <Button type="submit">Continue</Button>\n    </form>\n  );\n}'
+                }
+              />
+            </>,
           ],
           [
             "Keyboard access",
@@ -115,23 +139,33 @@ export default async function Guide({ params }: Props) {
     <Article
       group="Getting Started"
       title="Architecture"
-      summary="Four workspace packages connect shared design decisions to product interfaces."
+      summary="Four npm packages connect shared design decisions to product interfaces."
       sections={[
         [
           "Tokens and themes",
           <p>
-            <code>@huzstudio/suna-tokens</code> defines the scales.{" "}
-            <code>@huzstudio/suna-themes</code> maps them to roles such as text, surface, and
-            border. Set <code>data-theme="dark"</code> or <code>data-theme="light"</code> on the
-            document root.
+            <a href="https://www.npmjs.com/package/@huzstudio/suna-tokens">
+              <code>@huzstudio/suna-tokens</code>
+            </a>{" "}
+            defines the scales.{" "}
+            <a href="https://www.npmjs.com/package/@huzstudio/suna-themes">
+              <code>@huzstudio/suna-themes</code>
+            </a>{" "}
+            maps them to roles such as text, surface, and border.
           </p>,
         ],
         [
           "Icons and components",
           <p>
-            <code>@huzstudio/suna-icons</code> supplies React icons. <code>@huzstudio/suna-ui</code>{" "}
-            exposes the <Link href="/components">component catalog</Link> and TypeScript types. Keep
-            interactive handlers inside a client component.
+            <a href="https://www.npmjs.com/package/@huzstudio/suna-icons">
+              <code>@huzstudio/suna-icons</code>
+            </a>{" "}
+            supplies React icons.{" "}
+            <a href="https://www.npmjs.com/package/@huzstudio/suna-ui">
+              <code>@huzstudio/suna-ui</code>
+            </a>{" "}
+            exposes the <Link href="/components">component catalog</Link> and TypeScript types. In
+            apps using React Server Components, define interactive handlers in client components.
           </p>,
         ],
         [

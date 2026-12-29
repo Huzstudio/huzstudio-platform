@@ -38,9 +38,9 @@ export default function Page() {
         [
           "Getting Started",
           <p>
-            Follow the <Link href="/installation">installation guide</Link> to prepare the
-            workspace. Then use <Link href="/quick-start">Quick Start</Link> to build a form with a
-            labeled field and a submit button.
+            <Link href="/installation">Install Suna from npm</Link> in your React application, then
+            follow <Link href="/quick-start">Quick Start</Link> to build a form with a labeled field
+            and a submit button.
           </p>,
         ],
       ]}
