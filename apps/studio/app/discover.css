@@ -33,11 +33,7 @@
     visibility 0.55s,
     transform 0.55s cubic-bezier(0.21, 0.78, 0.21, 1);
   border-radius: 7%;
-  box-shadow: 0 14px 35px #19142e24;
   container-type: inline-size;
-}
-.fanCard {
-  background: white;
   color: white;
 }
 .fanCard > a,
@@ -49,10 +45,9 @@
   place-items: center;
   border-radius: inherit;
   overflow: hidden;
+  background: white;
+  box-shadow: 0 14px 35px #19142e24;
   transition: translate 0.24s;
-}
-.fanCard button:hover {
-  translate: 0 -10px;
 }
 .fanCard :is(a, button) > img {
   position: absolute;
@@ -76,6 +71,9 @@
   transition: scale 0.45s ease;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fanCard button:hover {
+    translate: 0 -10px;
+  }
   .fanCard a:hover img {
     scale: 1.045;
   }
