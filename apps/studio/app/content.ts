@@ -31,7 +31,7 @@ function published(origin: string, lang: Lang) {
   if (previous && previous.expires > Date.now()) return previous.data;
 
   // Share concurrent refreshes and keep serving the last successful publication.
-  const data = readPublished(origin, lang).catch(() => {
+  const data = readPublished(origin, lang).catch<Values>(() => {
     console.warn("Studio content refresh failed", lang);
     return previous?.data ?? {};
   });
