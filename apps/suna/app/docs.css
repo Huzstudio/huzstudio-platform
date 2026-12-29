@@ -672,6 +672,14 @@ body:has(dialog[open]) {
 .finder p {
   padding: 0 20px 16px;
 }
+@media (821px <= width <= 1200px) {
+  .mast {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .mast nav {
+    justify-self: center;
+  }
+}
 @media (max-width: 1080px) {
   #content {
     grid-template-columns: minmax(0, 1fr);
@@ -680,7 +688,7 @@ body:has(dialog[open]) {
     display: none;
   }
   .mast nav {
-    gap: 22px;
+    gap: 16px;
   }
   .tools {
     gap: 8px;

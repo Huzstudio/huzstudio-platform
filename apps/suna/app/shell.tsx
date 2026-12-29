@@ -14,7 +14,7 @@ import {
   SearchIcon,
   ArrowRightIcon,
 } from "@huzstudio/suna-icons";
-import { index, sidebarGroups, sidebarComponentGroups } from "./navigation";
+import { changelog, index, sidebarGroups, sidebarComponentGroups } from "./navigation";
 import { docsTheme } from "./theme";
 
 function keepCurrentLinkVisible(rail: HTMLElement | null) {
@@ -255,6 +255,7 @@ export function Shell() {
     ["Overview", "/"],
     ["Foundations", "/foundations"],
     ["Components", "/components"],
+    [changelog.title, changelog.href],
   ];
   const current = nav.find(([, href]) => href !== "/" && path.startsWith(href))?.[0] ?? "Overview";
   return (
@@ -334,7 +335,12 @@ export function Shell() {
         </div>
         <nav aria-label="Sections">
           {nav.map(([title, href]) => (
-            <Link key={title} href={href} onClick={() => menu.current?.close()}>
+            <Link
+              key={title}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              onClick={() => menu.current?.close()}
+            >
               {title}
             </Link>
           ))}
