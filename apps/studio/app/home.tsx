@@ -41,18 +41,15 @@ export function Header({ c, lang }: { c: Content; lang: string }) {
         : root + "/" + (id === "catalog" ? "products" : id);
     return (
       <div className={"drop " + id}>
-        {href && (
-          <a href={href} aria-current={path === href ? "page" : undefined}>
-            {title}
-          </a>
-        )}
         <button
-          aria-label={href ? title + " · " + c.menu : undefined}
+          type="button"
+          aria-current={path === href ? "page" : undefined}
           aria-expanded={open === id}
           onClick={() => setOpen(open === id ? "" : id)}
         >
-          {!href && title}
+          {title}
           <svg
+            aria-hidden="true"
             width="13"
             viewBox="0 0 16 16"
             stroke="currentColor"
@@ -62,7 +59,12 @@ export function Header({ c, lang }: { c: Content; lang: string }) {
             <path d="m3 6 5 5 5-5" />
           </svg>
         </button>
-        {open === id && <div className="panel">{items}</div>}
+        {open === id && (
+          <div className="panel">
+            {items}
+            {href && id !== "catalog" && <a href={href}>{title} →</a>}
+          </div>
+        )}
       </div>
     );
   }

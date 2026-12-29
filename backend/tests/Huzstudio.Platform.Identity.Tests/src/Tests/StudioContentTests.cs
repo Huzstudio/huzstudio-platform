@@ -51,4 +51,32 @@ public sealed class StudioContentTests
         var other = await anonymous.Client.GetFromJsonAsync<Dictionary<string, string>>("/admin/v1/studio/published/en");
         Assert.IsFalse(other!.ContainsKey("copy.title.0"));
     }
+
+    [TestMethod]
+    [TestCategory("PostgreSQL")]
+    public async Task ContactMessagesArePrivateAndPersisted()
+    {
+        const string send = "/admin/v1/studio/contact";
+        const string inbox = "/admin/v1/studio/messages";
+        using var visitor = new AdminAuthFixture();
+        string email = $"{Guid.NewGuid():N}@example.org";
+        var message = new { language = "tr", email, topic = 1, body = "  Merhaba!  " };
+        foreach (var invalid in new[] { message with { body = " " }, message with { topic = 4 },
+            message with { email = "invalid" }, message with { body = new string('x', 1201) } })
+        {
+            using var rejected = await visitor.Client.PostAsJsonAsync(send, invalid);
+            Assert.AreEqual(HttpStatusCode.BadRequest, rejected.StatusCode);
+        }
+        using var saved = await visitor.Client.PostAsJsonAsync(send, message);
+        Assert.AreEqual(HttpStatusCode.NoContent, saved.StatusCode);
+        using var denied = await visitor.Client.GetAsync(inbox);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, denied.StatusCode);
+        using var root = new AdminAuthFixture(true);
+        await root.LoginAsync();
+        var page = await root.Client.GetFromJsonAsync<System.Text.Json.JsonElement>(inbox);
+        var row = page.GetProperty("items").EnumerateArray().Single(x => x.GetProperty("email").GetString() == email);
+        Assert.AreEqual("Merhaba!", row.GetProperty("body").GetString());
+        Assert.AreEqual("Tasarım sistemi", row.GetProperty("subject").GetString());
+        Assert.IsFalse((await visitor.Client.GetStringAsync("/admin/v1/studio/published/tr")).Contains(email));
+    }
 }

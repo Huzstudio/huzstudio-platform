@@ -13,6 +13,7 @@
   margin: auto;
 }
 .fan {
+  isolation: isolate;
   --w: clamp(214px, 18vw, 340px);
   height: calc(var(--w) * 1.48);
   position: relative;
@@ -45,14 +46,16 @@
   place-items: center;
   border-radius: inherit;
   overflow: hidden;
-  background: white;
+  background: transparent;
   box-shadow: 0 14px 35px #19142e24;
   transition: translate 0.24s;
 }
 .fanCard :is(a, button) > img {
+  /* Keep rotated image edges outside the rounded clip during hover. */
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
   object-fit: cover;
 }
 .fanCard span {

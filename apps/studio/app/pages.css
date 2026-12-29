@@ -1,27 +1,11 @@
-header nav .drop {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-header nav .drop > a {
-  padding: 11px 0;
-}
-header nav .drop button {
-  justify-content: center;
-  width: 24px;
-}
 header nav [aria-current] {
   color: #c63b09;
 }
 @media (max-width: 1050px) {
-  header nav .drop > a {
-    flex: 1;
-  }
-  header nav .drop button {
-    width: 44px;
-  }
-  header nav .drop .panel {
-    flex-basis: 100%;
+  header nav .drop > button {
+    width: 100%;
+    justify-content: space-between;
+    padding-right: 15px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -290,6 +274,15 @@ body {
   font-weight: 500;
   color: var(--ink);
 }
+.letter label:focus-within {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+.letter :is(input, select, textarea):focus {
+  outline: none;
+  box-shadow: none;
+}
+.letter input,
 .letter select,
 .letter textarea {
   display: block;

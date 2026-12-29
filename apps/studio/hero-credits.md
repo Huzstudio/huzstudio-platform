@@ -1,6 +1,8 @@
 # Hero gallery
 
-Artwork: dine, netmetric, payhuz, chrome, processor, suna, wave.
+Artwork: suna, wave.
+
+Studio-supplied photography: dine, netmetric, payhuz, processor, chrome.
 
 Unsplash photography
 

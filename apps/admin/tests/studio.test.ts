@@ -25,3 +25,10 @@ test('Studio validates edits, removal and original local assets', () => {
   assert.equal(describe(post).group, 'Ek yazılar');
   assert.equal(describe('notes.1.1').group, 'Blog · NetMetric');
 });
+test('Studio inbox is read-only through the admin proxy', () => {
+  assert.ok(allowedEndpoint('GET', 'admin/v1/studio/messages'));
+  for (const verb of ['POST', 'PUT', 'DELETE', 'PATCH']) {
+    assert.ok(!allowedEndpoint(verb, 'admin/v1/studio/messages'));
+  }
+  assert.ok(!allowedEndpoint('POST', 'admin/v1/studio/contact'));
+});

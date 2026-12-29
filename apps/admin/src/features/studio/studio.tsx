@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { LayerCard } from '@cloudflare/kumo/components/layer-card';
 import { Input, Textarea } from '@cloudflare/kumo/components/input';
-import { Button } from '@cloudflare/kumo/components/button';
+import { Button, LinkButton } from '@cloudflare/kumo/components/button';
 import { Choice } from '@/components/choice';
 import { DataState } from '@/components/data-state';
 import { Feedback } from '@/components/feedback';
@@ -76,6 +76,7 @@ export function Studio() {
     <>
       <PageHeading
         title="Web sitesi"
+        action={<LinkButton href="/studio/messages">İletişim mesajları</LinkButton>}
         description="huzstudio.com içeriklerini dile göre düzenleyin. Aynı alanı kullanan tüm sayfalar birlikte güncellenir."
       />
       <div className="mb-5 grid gap-4 md:grid-cols-3">

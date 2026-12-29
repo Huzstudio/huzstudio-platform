@@ -17,7 +17,7 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -121,6 +121,100 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                     b.HasIndex("Status", "RequestedAt");
 
                     b.ToTable("Approvals");
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminAuditEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("ActorId")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("Event")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTimeOffset>("OccurredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("TargetId")
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("TargetType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorId", "OccurredAt");
+
+                    b.HasIndex("Event", "OccurredAt");
+
+                    b.HasIndex("OccurredAt", "Id");
+
+                    b.HasIndex("TargetType", "TargetId", "OccurredAt");
+
+                    b.ToTable("Audit");
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminBootstrapState", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("RootUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RootUserId");
+
+                    b.ToTable("Bootstrap", t =>
+                        {
+                            t.HasCheckConstraint("CK_AdminBootstrap_Singleton", "\"Id\" = 1");
+                        });
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminChallenge", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Purpose")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.HasKey("UserId", "Purpose");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.ToTable("Challenges");
                 });
 
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminDeployment", b =>
@@ -230,6 +324,75 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminOutboxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("DeliveredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ProtectedPayload")
+                        .IsRequired()
+                        .HasMaxLength(16384)
+                        .HasColumnType("character varying(16384)");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("CreatedAt", "Id")
+                        .HasFilter("\"DeliveredAt\" IS NULL");
+
+                    b.ToTable("Outbox");
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminRoleDefinition", b =>
+                {
+                    b.Property<string>("RoleId")
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<bool>("IsBuiltIn")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("RoleId");
+
+                    b.HasIndex("CreatedAt", "RoleId");
+
+                    b.ToTable("RoleDefinitions");
+                });
+
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSavedView", b =>
                 {
                     b.Property<Guid>("Id")
@@ -263,6 +426,45 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                     b.HasIndex("UserId", "Screen");
 
                     b.ToTable("SavedViews");
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("ElevatedUntil")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("LastSeenAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SecurityStamp")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("character varying(128)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("UserId", "CreatedAt");
+
+                    b.ToTable("Sessions");
                 });
 
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSetting", b =>
@@ -387,230 +589,6 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                     b.ToTable("TicketComments");
                 });
 
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminUserPreference", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Key")
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<DateTimeOffset>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Value")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.HasKey("UserId", "Key");
-
-                    b.ToTable("Preferences");
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminAuditEntry", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ActorId")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
-
-                    b.Property<string>("Event")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<DateTimeOffset>("OccurredAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Outcome")
-                        .IsRequired()
-                        .HasMaxLength(16)
-                        .HasColumnType("character varying(16)");
-
-                    b.Property<string>("TargetId")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
-
-                    b.Property<string>("TargetType")
-                        .IsRequired()
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ActorId", "OccurredAt");
-
-                    b.HasIndex("Event", "OccurredAt");
-
-                    b.HasIndex("OccurredAt", "Id");
-
-                    b.HasIndex("TargetType", "TargetId", "OccurredAt");
-
-                    b.ToTable("Audit");
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminBootstrapState", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("RootUserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("RootUserId");
-
-                    b.ToTable("Bootstrap", t =>
-                        {
-                            t.HasCheckConstraint("CK_AdminBootstrap_Singleton", "\"Id\" = 1");
-                        });
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminChallenge", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Purpose")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("TokenHash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.HasKey("UserId", "Purpose");
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.ToTable("Challenges");
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminOutboxMessage", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset?>("DeliveredAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("ProtectedPayload")
-                        .IsRequired()
-                        .HasMaxLength(16384)
-                        .HasColumnType("character varying(16384)");
-
-                    b.Property<string>("Purpose")
-                        .IsRequired()
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
-
-                    b.Property<string>("TokenHash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.HasIndex("UserId");
-
-                    b.HasIndex("CreatedAt", "Id")
-                        .HasFilter("\"DeliveredAt\" IS NULL");
-
-                    b.ToTable("Outbox");
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminRoleDefinition", b =>
-                {
-                    b.Property<string>("RoleId")
-                        .HasColumnType("text");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(250)
-                        .HasColumnType("character varying(250)");
-
-                    b.Property<bool>("IsBuiltIn")
-                        .HasColumnType("boolean");
-
-                    b.HasKey("RoleId");
-
-                    b.HasIndex("CreatedAt", "RoleId");
-
-                    b.ToTable("RoleDefinitions");
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSession", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset?>("ElevatedUntil")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset>("LastSeenAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTimeOffset?>("RevokedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("SecurityStamp")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.HasIndex("UserId", "CreatedAt");
-
-                    b.ToTable("Sessions");
-                });
-
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminUser", b =>
                 {
                     b.Property<string>("Id")
@@ -694,6 +672,28 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminUserPreference", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Key")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("UserId", "Key");
+
+                    b.ToTable("Preferences");
+                });
+
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.SiteVisit", b =>
                 {
                     b.Property<Guid>("Id")
@@ -741,6 +741,39 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                     b.HasIndex("Site", "CreatedAt", "Id");
 
                     b.ToTable("SiteVisits");
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.StudioMessage", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(1200)
+                        .HasColumnType("character varying(1200)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("character varying(254)");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.ToTable("StudioMessages");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -1101,6 +1134,15 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminNotification", b =>
+                {
+                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminOutboxMessage", b =>
                 {
                     b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
@@ -1119,7 +1161,34 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSavedView", b =>
+                {
+                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSession", b =>
+                {
+                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminTicketComment", b =>
+                {
+                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminTicket", null)
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminUserPreference", b =>
                 {
                     b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
                         .WithMany()
@@ -1213,41 +1282,6 @@ namespace Huzstudio.Platform.Identity.AdminApi.Persistence.Migrations
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreAuthorization", b =>
                 {
                     b.Navigation("Tokens");
-                });
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminNotification", b =>
-                {
-                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminSavedView", b =>
-                {
-                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminTicketComment", b =>
-                {
-                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminTicket", null)
-                        .WithMany()
-                        .HasForeignKey("TicketId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("Huzstudio.Platform.Identity.AdminApi.AdminUserPreference", b =>
-                {
-                    b.HasOne("Huzstudio.Platform.Identity.AdminApi.AdminUser", null)
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

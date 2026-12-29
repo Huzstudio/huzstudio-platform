@@ -1,3 +1,4 @@
+using System.Net.Mail;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 
@@ -63,6 +64,7 @@ internal static class StudioEndpoints
         }).AllowAnonymous();
 
         var group = app.MapGroup("/admin/v1/studio").RequireAuthorization(AdminPermissions.StudioManage).AddEndpointFilter<AdminCsrfFilter>();
+        MapMessages(app, group);
         group.MapGet("/{language}", async (string language, HttpContext context, AdminSessionService sessions, AdminIdentityDbContext database) =>
         {
             if (!Catalog.TryGetValue(language, out var defaults)) { return Results.NotFound(); }
@@ -125,5 +127,64 @@ internal static class StudioEndpoints
             context.Response.Headers.ETag = AdminResults.ETag(version.ToString("N"));
             return Results.NoContent();
         });
+    }
+
+    private static void MapMessages(WebApplication app, RouteGroupBuilder group)
+    {
+        app.MapPost("/admin/v1/studio/contact", SubmitAsync).AllowAnonymous()
+            .WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(16384));
+        group.MapGet("/messages", MessagesAsync);
+    }
+
+    private static async Task<IResult> SubmitAsync(StudioContactRequest request, AdminIdentityDbContext database,
+        TimeProvider clock, CancellationToken token)
+    {
+        string email = request.Email?.Trim() ?? "";
+        string body = request.Body?.Trim() ?? "";
+        string key = $"pages.topics.{request.Topic}";
+        if (request.Language is null || !Catalog.TryGetValue(request.Language, out var defaults)
+            || !defaults.TryGetValue(key, out var subject)
+            || body.Length is 0 or > 1200 || body.Contains('\0')
+            || email.Length > 254 || email.Any(c => char.IsControl(c) || char.IsWhiteSpace(c))
+            || !MailAddress.TryCreate(email, out var address) || address.Address != email || !address.Host.Contains('.'))
+        {
+            return Results.BadRequest();
+        }
+
+        var now = clock.GetUtcNow();
+        var recent = database.StudioMessages.Where(x => x.CreatedAt > now.AddMinutes(-10)).OrderByDescending(x => x.CreatedAt);
+        string normalized = email.ToLowerInvariant();
+        if (await recent.Skip(99).AnyAsync(token)
+            || await recent.Where(x => x.Email.ToLower() == normalized).Skip(2).AnyAsync(token))
+        {
+            return Results.StatusCode(StatusCodes.Status429TooManyRequests);
+        }
+
+        string setting = $"studio.{request.Language}.{key}";
+        var custom = await database.Settings.Where(x => x.Key == setting).Select(x => x.Value).SingleOrDefaultAsync(token);
+        database.StudioMessages.Add(new StudioMessage
+        {
+            Email = email,
+            Subject = custom ?? subject,
+            Body = body,
+            CreatedAt = now
+        });
+        await database.SaveChangesAsync(token);
+        return Results.NoContent();
+    }
+
+    private static async Task<IResult> MessagesAsync(long? cursor, HttpContext context, AdminSessionService sessions,
+        AdminIdentityDbContext database, CancellationToken token)
+    {
+        var actor = await sessions.ActorAsync(context);
+        if (actor is null) { return Results.Unauthorized(); }
+        context.Response.Headers.CacheControl = "no-store";
+        const int size = 20;
+        var query = database.StudioMessages.AsNoTracking();
+        if (cursor.HasValue) { query = query.Where(x => x.Id < cursor.Value); }
+        var rows = await query.OrderByDescending(x => x.Id).Take(size + 1).ToListAsync(token);
+        sessions.Audit(actor.User.Id, "studio", "messages", "studio_messages_read");
+        await database.SaveChangesAsync(token);
+        return Results.Ok(new { items = rows.Take(size), nextCursor = rows.Count > size ? rows[size - 1].Id.ToString() : null });
     }
 }

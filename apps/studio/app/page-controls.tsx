@@ -115,22 +115,55 @@ export function Directory({
     </>
   );
 }
-export function Letter(_props: { lang: Lang }) {
+export function Letter({ lang }: { lang: Lang }) {
   const { pages: t, site, images } = useContent();
-  const [subject, set] = useState(t.topics[0]),
-    [body, write] = useState("");
+  const [status, setStatus] = useState<
+    "sending" | "sent" | "sendFailed" | "limited" | "invalid" | null
+  >(null);
+  const busy = status === "sending";
   return (
     <form
       className="letter"
-      onSubmit={(e) => {
+      aria-busy={busy}
+      onChange={() => {
+        if (!busy) setStatus(null);
+      }}
+      onSubmit={async (e) => {
         e.preventDefault();
-        location.href =
-          "mailto:" +
-          site.email +
-          "?subject=" +
-          encodeURIComponent(subject) +
-          "&body=" +
-          encodeURIComponent(body);
+        if (busy) return;
+        const form = e.currentTarget;
+        const data = new FormData(form);
+        const body = String(data.get("body")).trim();
+        if (!body) {
+          setStatus("invalid");
+          return;
+        }
+        setStatus("sending");
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: data.get("email"),
+              language: lang,
+              topic: Number(data.get("topic")),
+              body,
+            }),
+          });
+          if (response.status === 204) {
+            form.reset();
+            setStatus("sent");
+          } else
+            setStatus(
+              response.status === 429
+                ? "limited"
+                : response.status === 400
+                  ? "invalid"
+                  : "sendFailed",
+            );
+        } catch {
+          setStatus("sendFailed");
+        }
       }}
     >
       <div>
@@ -139,24 +172,40 @@ export function Letter(_props: { lang: Lang }) {
         <img src={images["/huzstudio.png"]} alt="" />
       </div>
       <label>
+        {t.replyEmail}
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={254}
+          disabled={busy}
+          required
+        />
+      </label>
+      <label>
         {t.topic}
-        <select value={subject} onChange={(e) => set(e.target.value)}>
-          {t.topics.map((topic) => (
-            <option key={topic}>{topic}</option>
+        <select name="topic" disabled={busy}>
+          {t.topics.map((topic, i) => (
+            <option key={i} value={i}>
+              {topic}
+            </option>
           ))}
         </select>
       </label>
       <label>
         {t.body}
         <textarea
+          name="body"
           maxLength={1200}
           placeholder={t.placeholder}
-          value={body}
-          onChange={(e) => write(e.target.value)}
+          disabled={busy}
           required
         />
       </label>
-      <button className="action">{t.send} ↗</button>
+      <button disabled={busy} className="action">
+        {busy ? t.sending : t.send + " ↗"}
+      </button>
+      <p role="status">{status && !busy ? t[status] : null}</p>
     </form>
   );
 }

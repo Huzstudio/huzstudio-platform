@@ -49,7 +49,7 @@ export const copy = {
     stories: [
       [
         "Test payments from order to ledger.",
-        "Payhuz matches provider responses to orders and ledger entries. It runs in a sandbox with synthetic data. No real money changes hands.",
+        "Payhuz matches payments and refunds to the orders they belong to. See how a partial refund changes the net amount and how it appears in the ledger.",
         "Payment orchestration",
         "Simulate how successful payments, declines and refunds affect order status.",
         "Double-entry ledger",
@@ -151,7 +151,7 @@ export const copy = {
     stories: [
       [
         "Ödeme akışını uçtan uca test edin.",
-        "Payhuz, ödeme sağlayıcısından gelen sonucu sipariş ve muhasebe kayıtlarıyla eşleştirir. Sandbox ortamında örnek verilerle çalışır. Gerçek para hareketi yoktur.",
+        "Payhuz, tahsilat ve iadeleri ilgili siparişle eşleştirir. Kısmi iade sonrası kalan tutarı ve iadenin muhasebe kayıtlarına nasıl yansıdığını görün.",
         "Ödeme orkestrasyonu",
         "Başarılı, reddedilen ve iade edilen işlemlerin sipariş durumunu nasıl değiştirdiğini simüle edin.",
         "Çift taraflı kayıt",
@@ -253,7 +253,7 @@ export const copy = {
     stories: [
       [
         "Проверьте путь от заказа до проводки.",
-        "Payhuz связывает ответ провайдера с заказом и бухгалтерской записью. Платформа работает в песочнице с тестовыми данными без реальных платежей.",
+        "Payhuz связывает платежи и возвраты с соответствующими заказами. Посмотрите, как частичный возврат меняет итоговую сумму и отражается в бухгалтерских записях.",
         "Оркестрация платежей",
         "Проверьте, как успешная оплата, отказ и возврат меняют статус заказа.",
         "Двойная запись",

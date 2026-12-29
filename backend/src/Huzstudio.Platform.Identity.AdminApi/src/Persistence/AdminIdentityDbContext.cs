@@ -7,6 +7,7 @@ namespace Huzstudio.Platform.Identity.AdminApi;
 public sealed class AdminIdentityDbContext(DbContextOptions<AdminIdentityDbContext> options) : IdentityDbContext<AdminUser>(options)
 {
     public DbSet<AdminBootstrapState> Bootstrap => Set<AdminBootstrapState>();
+    public DbSet<StudioMessage> StudioMessages => Set<StudioMessage>();
     public DbSet<SiteVisit> SiteVisits => Set<SiteVisit>();
     public DbSet<AdminSession> Sessions => Set<AdminSession>();
     public DbSet<AdminChallenge> Challenges => Set<AdminChallenge>();
@@ -26,6 +27,13 @@ public sealed class AdminIdentityDbContext(DbContextOptions<AdminIdentityDbConte
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.Entity<StudioMessage>(entity =>
+        {
+            entity.Property(x => x.Email).HasMaxLength(254);
+            entity.Property(x => x.Subject).HasMaxLength(2000);
+            entity.Property(x => x.Body).HasMaxLength(1200);
+            entity.HasIndex(x => x.CreatedAt);
+        });
         builder.Entity<AdminUser>(entity =>
         {
             entity.HasIndex(user => user.NormalizedEmail).IsUnique(); entity.Property(user => user.FirstName).HasMaxLength(100);
