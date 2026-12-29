@@ -51,6 +51,11 @@ export default async function Guide({ params }: Props) {
                 if your application or a component example imports icons.
               </p>
               <Snippet language="shellscript" code="npm install @huzstudio/suna-icons" />
+              <p>To install all four Suna packages, including icons, in one command:</p>
+              <Snippet
+                language="shellscript"
+                code="npm install @huzstudio/suna-ui @huzstudio/suna-themes @huzstudio/suna-tokens @huzstudio/suna-icons"
+              />
             </>,
           ],
           [
