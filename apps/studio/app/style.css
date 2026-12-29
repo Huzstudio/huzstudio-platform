@@ -305,6 +305,7 @@ h1 span {
   position: absolute;
   inset: 0;
   z-index: -1;
+  container-type: size;
   --size: min(16.3vw, 320px);
   --g: min(2.3vw, 40px);
   mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
@@ -315,8 +316,7 @@ h1 span {
   width: var(--size);
   display: grid;
   gap: var(--g);
-  padding-bottom: var(--g);
-  animation: flow 56s linear infinite;
+  animation: flow 22s ease-in-out infinite alternate;
 }
 .frame {
   aspect-ratio: 1;
@@ -331,26 +331,12 @@ h1 span {
   position: absolute;
   inset: 0;
 }
-.frame.phone {
-  background: #ffc898;
-}
-.frame.phone img {
-  object-fit: contain;
-  height: 130%;
-  top: 9%;
-}
-.frame.qr-table {
-  background: #eeeada;
-}
-.frame.pasta {
-  background: #ffdfaa;
-}
-
-.frame.pasta img,
-.frame.qr-table img {
-  object-fit: contain;
-  width: 90%;
-  left: 5%;
+.frame .hero-mark {
+  width: 25%;
+  height: 25%;
+  inset: 37.5%;
+  border-radius: 22%;
+  box-shadow: 0 8px 18px #36135240;
 }
 .track:nth-child(1) {
   right: calc(76% + var(--size) + var(--g));
@@ -358,23 +344,24 @@ h1 span {
 }
 .track:nth-child(2) {
   right: 76%;
-  animation-direction: reverse;
+  animation-direction: alternate-reverse;
   animation-delay: -6s;
 }
 .track:nth-child(3) {
   left: 76%;
-  animation-delay: -11s;
+  animation-delay: -7s;
 }
 .track:nth-child(4) {
   left: calc(76% + var(--size) + var(--g));
-  animation-direction: reverse;
+  animation-direction: alternate-reverse;
   animation-delay: -2s;
 }
 @keyframes flow {
   to {
-    transform: translateY(-50%);
+    transform: translateY(min(0px, calc(100cqh - 100%)));
   }
 }
+.hero[data-paused="true"] .hero-strip,
 .hero[data-paused="true"] .track {
   animation-play-state: paused;
 }
@@ -608,28 +595,30 @@ kbd {
   }
   .gallery {
     position: relative;
-    display: flex;
-    gap: 14px;
+    container-type: normal;
     order: 2;
     width: 100%;
     mask-image: none;
     padding-bottom: 26px;
   }
-  .track:nth-child(n) {
-    display: none;
+  .hero-strip {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: slide 78s linear infinite alternate;
   }
-  .track:nth-child(2),
-  .track:nth-child(3) {
+  .track:nth-child(n) {
     display: flex;
     position: static;
-    width: max-content;
-    gap: 14px;
-    padding: 0;
-    animation: slide 46s linear infinite;
-    flex: none;
+    width: auto;
+    gap: inherit;
+    animation: none;
   }
-  .track:nth-child(2) {
-    display: none;
+  .track:first-child {
+    order: 1;
+  }
+  .track:nth-child(3) {
+    order: -1;
   }
   .frame {
     width: 40vw;
@@ -637,7 +626,7 @@ kbd {
   }
   @keyframes slide {
     to {
-      transform: translateX(calc(-50% - 7px));
+      transform: translateX(calc(100vw - 100%));
     }
   }
   .pause {
@@ -700,6 +689,7 @@ kbd {
   :root {
     scroll-behavior: auto;
   }
+  .hero-strip,
   .track:nth-child(n) {
     animation: none;
   }
@@ -709,49 +699,4 @@ kbd {
   * {
     transition: none !important;
   }
-}
-.frame.palette,
-.frame.metrics {
-  display: grid;
-  place-items: center;
-  container-type: inline-size;
-}
-.palette {
-  background: url(/gallery-background.webp) center/cover;
-}
-.suna-icon {
-  width: 48%;
-  aspect-ratio: 1;
-  position: relative;
-  transform: rotate(-12deg);
-  box-shadow:
-    0 1px 0 white,
-    0 5px 0 #e5e4f2,
-    0 7px 0 #bbc2db,
-    0 24px 34px #17265066;
-  border-radius: 20%;
-}
-.suna-icon img {
-  border-radius: 20%;
-}
-.metrics {
-  background: linear-gradient(135deg, #192737, #06121a);
-}
-.monitor {
-  width: 84%;
-  margin-left: 5%;
-  padding: 9%;
-  background: #121a25;
-  border: 1px solid #39434b;
-  border-radius: 10px;
-  box-shadow: 0 20px 25px #0006;
-  transform: perspective(480px) rotateY(-24deg) rotateZ(-8deg);
-  text-align: left;
-  color: #fff;
-  font-size: 8cqw;
-}
-.monitor svg {
-  display: block;
-  margin-top: 18%;
-  background: repeating-linear-gradient(transparent 0 22%, #ffffff16 22% 23%);
 }

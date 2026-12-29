@@ -1,3 +1,4 @@
+import { heroColumns } from "./hero-images.ts";
 import { technologyCards } from "./technology.ts";
 import { copy, type Lang } from "./copy.ts";
 import { discovery } from "./discovery-copy.ts";
@@ -9,6 +10,7 @@ import { menu } from "./menu.ts";
 export function defaults(lang: Lang) {
   const images = Object.fromEntries(
     [
+      ...heroColumns.flat().map((name) => "hero/" + name + ".webp"),
       "basil-top.webp",
       "developers.webp",
       "dine.svg",

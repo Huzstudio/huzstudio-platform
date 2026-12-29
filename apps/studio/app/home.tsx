@@ -1,4 +1,5 @@
 "use client";
+import { heroColumns } from "./hero-images";
 import { useContent } from "./content-context";
 import { useRef, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -198,12 +199,6 @@ export function Header({ c, lang }: { c: Content; lang: string }) {
   );
 }
 
-const columns = [
-  ["sky", "pasta", "reporting", "qr-table"],
-  ["palette", "payments", "developers", "sky"],
-  ["reporting", "phone", "metrics", "qr-table"],
-  ["developers", "qr-table", "palette", "payments"],
-];
 export function Hero({ c, lang }: { c: Content; lang: string }) {
   const { images, site } = useContent();
   const [paused, setPaused] = useState(false);
@@ -211,46 +206,42 @@ export function Hero({ c, lang }: { c: Content; lang: string }) {
     <>
       <section className="hero" data-paused={paused}>
         <div className="gallery" aria-hidden="true">
-          {columns.map((names, i) => (
-            <div className="track" key={i}>
-              {[...names, ...names].map((name, j) => (
-                <div
-                  className={"frame " + name}
-                  style={
-                    name === "palette"
-                      ? {
-                          backgroundImage:
-                            "url(" +
-                            JSON.stringify(images["/gallery-background.webp"]) +
-                            ")",
+          <div className="hero-strip">
+            {heroColumns.map((names, i) => (
+              <div className="track" key={i}>
+                {names.map((name) => {
+                  const path = "/hero/" + name + ".webp";
+                  const src = images[path];
+                  return (
+                    <div className="frame" key={name}>
+                      <img
+                        src={src}
+                        srcSet={
+                          src === path
+                            ? "/hero/" +
+                              name +
+                              "-720.webp 1x, /hero/" +
+                              name +
+                              "-720.webp 2x, " +
+                              path +
+                              " 3x"
+                            : undefined
                         }
-                      : undefined
-                  }
-                  key={j}
-                >
-                  {name === "palette" ? (
-                    <div className="suna-icon">
-                      <img src={images["/suna.svg"]} alt="" />
-                    </div>
-                  ) : name === "metrics" ? (
-                    <div className="monitor">
-                      <strong>{site.labels[4]}</strong>
-                      <svg viewBox="0 0 200 100">
-                        <path
-                          d="M0 72L10 60 20 64 30 34 40 47 52 40 60 56 71 55 85 23 95 32 105 25 114 59 126 53 133 55 142 35 150 39 157 20 168 26 177 12 187 18 200 3"
-                          stroke="#7bffac"
-                          strokeWidth="3"
-                          fill="none"
+                        alt=""
+                      />
+                      {name === "suna" && src === path && (
+                        <img
+                          className="hero-mark"
+                          src={images["/suna.svg"]}
+                          alt=""
                         />
-                      </svg>
+                      )}
                     </div>
-                  ) : (
-                    <img src={images["/" + name + ".webp"]} alt="" />
-                  )}
-                </div>
-              ))}
-            </div>
-          ))}
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="pitch">
           <h1>
