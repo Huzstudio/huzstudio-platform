@@ -217,7 +217,7 @@ export default async function Page({ params }: Props) {
                 {d.questions
                   .slice(i ? 2 : 0, i ? undefined : 2)
                   .map(([q, a], j) => (
-                    <details key={j}>
+                    <details name="faq" key={j}>
                       <summary>{q}</summary>
                       <p>
                         {a}{" "}

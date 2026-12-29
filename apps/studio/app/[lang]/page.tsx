@@ -150,7 +150,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <h2>{t.faq}</h2>
         <div>
           {t.questions.map(([q, a], i) => (
-            <details key={i}>
+            <details name="faq" key={i}>
               <summary>{q}</summary>
               <p>
                 {a} {i === 2 && <a href={docs}>{c.more} ↗</a>}
