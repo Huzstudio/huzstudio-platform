@@ -21,6 +21,12 @@ export const navigationGroups = [
     title: 'Genel',
     items: [
       {
+        href: '/studio',
+        title: 'Web sitesi',
+        icon: GlobeIcon,
+        permission: 'platform.studio.manage',
+      },
+      {
         href: '/',
         title: 'Genel bakış',
         icon: HouseIcon,

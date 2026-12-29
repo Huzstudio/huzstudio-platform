@@ -1,0 +1,81 @@
+export const slugs = ["refunds", "metric-tags", "design-tokens"];
+export const notes = {
+  tr: [
+    [
+      "Kısmi iade bir ödeme kaydını nasıl değiştirir?",
+      "1.250 TL tutarında bir sipariş için 350 TL iade edildiğinde müşterinin ödediği net tutar 900 TL olur. İlk işlemin tutarını 900 TL ile değiştirmek, ödeme geçmişinin bir bölümünü siler.",
+      "İki hareket, tek sipariş",
+      "Tahsilatı ve iadeyi ayrı kayıtlar olarak tutun. İade kaydını ilk ödemenin kimliğine bağlayın. Böylece destek ekibi hem ödeme gününü hem de paranın iade edildiği günü görebilir.",
+      "Dönem sınırında test edin",
+      "Tahsilatın ayın son günü, iadenin sonraki ay yapıldığı bir senaryo kurun. Siparişin net tutarı 900 TL kalırken ilk dönemde 1.250 TL tahsilat, ikinci dönemde 350 TL iade görünmeli. Payhuz örneğinde iki hareketin bakiyeye etkisini deneyebilirsiniz.",
+    ],
+    [
+      "Metrik etiketlerinde ayrıntının maliyeti",
+      "Bir istek yavaşladığında hangi uç noktanın etkilendiğini bilmek isteriz. Her sipariş numarasını ayrı etiket olarak kaydetmek, bu soruyu yanıtlamayı zorlaştırır.",
+      "Adresi değil, rotayı ölçün",
+      "/orders/143 ve /orders/284 aynı işlemi temsil ediyor. İkisini de /orders/{id} etiketiyle topladığınızda farklı siparişlerin sürelerini karşılaştırabileceğiniz tek bir dağılım elde edersiniz.",
+      "Seri sayısını önceden hesaplayın",
+      "20 rota, 3 HTTP yöntemi ve 5 durum sınıfı birlikte en fazla 300 etiket kombinasyonu üretir. Sipariş kimliğini bu hesaba katmak yerine tekil istekleri iz kayıtlarında araştırın.",
+    ],
+    [
+      "Bir rengin adı neden kullanım amacını anlatmalı?",
+      "İki düğme aynı mavi tonu kullansa bile biri birincil eylemi, diğeri seçili bir filtreyi gösterebilir. Tasarım değiştiğinde bu iki kararın birbirinden bağımsız kalması gerekir.",
+      "Palet ve görev",
+      "Palet değerini tek yerde tanımlayın. Birincil eylem ve seçili yüzey için ayrı değişkenler oluşturup ikisini aynı değere bağlayın. Böylece filtreyi değiştirdiğinizde tüm düğmelerin rengini güncellemeniz gerekmez.",
+      "Bileşende doğrulayın",
+      "Değişkeni açık ve koyu temada, odak ve devre dışı durumlarında kontrol edin. Suna örneğinde vurgu rengini ve temayı ayrı ayrı değiştirerek aynı kararın farklı zeminlerdeki etkisini görebilirsiniz.",
+    ],
+  ],
+  en: [
+    [
+      "What changes after a partial refund?",
+      "A ₺350 refund on a ₺1,250 order leaves ₺900 paid. Overwriting the original charge with ₺900 would erase part of the payment history.",
+      "Two events, one order",
+      "Keep the charge and refund as separate entries. Link the refund to the original payment ID so support can see when the customer paid and when the refund took place.",
+      "Test across reporting periods",
+      "Capture the payment on the last day of one month and refund part of it the next month. The order should show ₺900 net, while the first report shows a ₺1,250 capture and the second a ₺350 refund. Try the balance change in the Payhuz example.",
+    ],
+    [
+      "The cost of detail in metric tags",
+      "When a request slows down, we need to identify the affected endpoint. Recording a separate label for every order number makes that question harder to answer.",
+      "Measure the route",
+      "Both /orders/143 and /orders/284 represent the same operation. A shared /orders/{id} tag gives you a single distribution of durations across orders.",
+      "Estimate series count first",
+      "Twenty routes, three HTTP methods and five status classes give up to 300 tag combinations. Keep order IDs out of this calculation and use traces for individual requests.",
+    ],
+    [
+      "Why a color name should describe its job",
+      "Two buttons may share a blue hue today. One represents the main action, the other a selected filter. A redesign might change only one of them.",
+      "Palette and purpose",
+      "Define the palette value once. Point separate primary action and selected surface tokens to it. Changing the filter later will leave the buttons alone.",
+      "Check the component",
+      "Review both themes, including focus and disabled states. Try changing the accent and theme independently in the Suna example to see the effect on each surface.",
+    ],
+  ],
+  ru: [
+    [
+      "Что меняется при частичном возврате?",
+      "При возврате 350 лир из 1 250 лир за заказ остаётся 900 лир. Если переписать исходную сумму, часть истории платежа исчезнет.",
+      "Две операции, один заказ",
+      "Храните платёж и возврат отдельно. Свяжите возврат с идентификатором платежа, чтобы служба поддержки видела даты обеих операций.",
+      "Проверьте границу месяца",
+      "Проведите платёж в последний день месяца, а возврат в следующем месяце. Итог заказа составит 900 лир. Первый отчёт покажет платёж на 1 250 лир, второй — возврат на 350. Проверьте изменение баланса в примере Payhuz.",
+    ],
+    [
+      "Цена детализации в тегах метрик",
+      "При замедлении запросов важно определить проблемную операцию. Отдельный тег для каждого заказа усложняет эту задачу.",
+      "Измеряйте маршрут",
+      "Адреса /orders/143 и /orders/284 соответствуют одной операции. Общий тег /orders/{id} даёт распределение времени ответа для всех заказов.",
+      "Оцените число рядов",
+      "Двадцать маршрутов, три метода HTTP и пять классов статусов дают до 300 комбинаций тегов. Для поиска отдельных запросов по номеру заказа используйте трассировку.",
+    ],
+    [
+      "Зачем указывать роль цвета в названии?",
+      "Основная кнопка и выбранный фильтр сегодня могут быть одного синего цвета. При обновлении дизайна может потребоваться изменить только один из них.",
+      "Палитра и назначение",
+      "Задайте цвет в палитре один раз. Создайте два отдельных токена для действия и выбранной поверхности. Так при изменении фильтра цвет кнопки сохранится.",
+      "Проверьте компонент",
+      "Проверьте обе темы, включая фокус и неактивное состояние. В примере Suna можно отдельно менять акцент и тему, чтобы сравнить результат на разных поверхностях.",
+    ],
+  ],
+};

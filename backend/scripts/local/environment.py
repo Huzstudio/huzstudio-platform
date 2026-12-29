@@ -253,7 +253,7 @@ def host(state, settings, realm, connection):
             env.update(public_delivery(state))
             env.update(public_media(state))
         else:
-            env.update({'AdminIdentity__Directory': str(state / realm / 'identity'), 'AdminDelivery__Mode': 'Local',
+            env.update({'ApiProtection__AllowedHosts__2': 'host.docker.internal', 'AdminIdentity__Directory': str(state / realm / 'identity'), 'AdminDelivery__Mode': 'Local',
                         'Management__PublicBaseUrl': f"http://127.0.0.1:{settings['ports']['public']}",
                         'Management__PlatformBaseUrl': f"http://127.0.0.1:{settings['ports']['platform']}",
                         'Management__PlatformSigningKey': settings['platform_key'], 'Operations__GrafanaOrigin': 'http://127.0.0.1:3030'})

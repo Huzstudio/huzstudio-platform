@@ -3,6 +3,7 @@ namespace Huzstudio.Platform.Identity.AdminApi;
 internal static class AdminCapabilities
 {
     internal static readonly AdminCapability[] Catalog = [
+        new("platform.studio", "Localized public website content and publication", "implemented", "implemented", "implemented", ["/admin/v1/studio/{language}"]),
         new("platform.site_visits", "Auth, Account and Dine application visits with IP and country hints, separate permission and audited reads", "implemented", "implemented", "read_only", ["/admin/v1/site-visits"]),
         new("admin.overview", "Cross-service platform summary, attention list and global search", "implemented", "implemented", "read_only", ["/admin/v1/overview/platform", "/admin/v1/search"]),
         new("admin.dual_control", "Four-eyes approval for account erasure and administrator MFA reset", "implemented", "implemented", "implemented", ["/admin/v1/approvals"]),

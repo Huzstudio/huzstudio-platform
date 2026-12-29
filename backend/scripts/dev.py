@@ -40,7 +40,7 @@ def main():
     parser.add_argument('action', choices=['up', 'down', 'status', 'logs', 'bootstrap', 'import-locations', 'reset'])
     parser.add_argument('--state', type=Path, default=Path.home() / '.local/share/huzstudio/development')
     parser.add_argument('--base-port', type=int, default=5301, help='First initialization only; public/platform/admin/panel use four consecutive ports')
-    parser.add_argument('--frontend', type=Path, default=ROOT.parent / 'huzstudio-admin')
+    parser.add_argument('--frontend', type=Path, default=ROOT.parent / 'apps' / 'admin')
     parser.add_argument('--service', choices=[*REALMS, 'frontend'], default='admin')
     parser.add_argument('--snapshot', type=Path, help='Prepared GeoNames snapshot directory for explicit import-locations')
     parser.add_argument('--email', help='Explicit bootstrap invitation address; no password is seeded')
@@ -141,6 +141,8 @@ def main():
             return
         if not alive(processes.get('frontend')):
             frontend = Path(settings['frontend'])
+            if frontend == ROOT.parent / 'huzstudio-admin' and not frontend.exists():
+                frontend = ROOT.parent / 'apps' / 'admin'
             if not (frontend / 'package-lock.json').is_file():
                 raise RuntimeError('Frontend checkout missing; APIs retained. Pass --frontend on first initialization.')
             command(['npm', 'ci'], cwd=frontend)

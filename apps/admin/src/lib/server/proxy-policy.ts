@@ -3,6 +3,7 @@ export function allowedEndpoint(method: string, path: string): boolean {
   if (allowedDineSupport(method, path)) return true;
   const rules: Record<string, RegExp[]> = {
     GET: [
+      /^admin\/v1\/studio\/(tr|en|ru)$/,
       /^admin\/v1\/dine\/billing\/catalog\/(products|commands)$/,
       /^admin\/v1\/site-visits$/,
       /^admin\/v1\/dine\/billing\/businesses\/[0-9a-f-]{36}\/orders\/[0-9a-f-]{36}\/invoice$/i,
@@ -38,6 +39,7 @@ export function allowedEndpoint(method: string, path: string): boolean {
       /^admin\/v1\/administrators\/[0-9a-f-]{36}\/invitations$/i,
     ],
     PUT: [
+      /^admin\/v1\/studio\/(tr|en|ru)$/,
       /^admin\/v1\/locations\/entries\/[1-9][0-9]{0,9}\/status$/,
       /^admin\/v1\/users\/[0-9a-f-]{36}\/(profile|status)$/i,
       /^admin\/v1\/organizations\/[0-9a-f-]{36}$/i,

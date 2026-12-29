@@ -2,6 +2,7 @@ namespace Huzstudio.Platform.Identity.AdminApi;
 
 internal static class AdminPermissions
 {
+    internal const string StudioManage = "platform.studio.manage";
     internal const string SiteVisitsRead = "platform.site-visits.read";
     internal const string DineBillingRead = "products.dine.billing.read";
     internal const string DineBillingManage = "products.dine.billing.manage";
@@ -52,6 +53,7 @@ internal static class AdminPermissions
     internal const string MailTemplatesManage = "platform.mail.templates.manage";
     internal const string ClaimType = "huzstudio.admin.permission";
     internal static readonly AdminPermissionDefinition[] Catalog = [
+        new(StudioManage, "Edit and publish localized public huzstudio website content."),
         new(SiteVisitsRead, "Read 30-day Auth, Account and Dine application visits including IP addresses."),
         new(ApprovalsDecide, "Approve or reject another administrator's dual-control request."),
         new(SessionsManage, "Read and revoke other administrators' active sessions."),

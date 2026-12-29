@@ -3,6 +3,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="src/Studio/catalog.json" LogicalName="StudioCatalog" />
     <ProjectReference Include="../Huzstudio.Platform.Identity.Hosting/Huzstudio.Platform.Identity.Hosting.csproj" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />

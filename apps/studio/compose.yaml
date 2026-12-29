@@ -1,0 +1,23 @@
+name: huzstudio-preview
+services:
+  website:
+    image: node:24.24.0-bookworm-slim
+    working_dir: /site
+    init: true
+    ports:
+      - "127.0.0.1:3090:3000"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/site
+      - dependencies:/site/node_modules
+      - cache:/site/.next
+    command: sh -c "npm ci --no-audit --no-fund && exec ./node_modules/.bin/next dev -H 0.0.0.0"
+volumes:
+  dependencies:
+  cache:
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.239.90.0/28

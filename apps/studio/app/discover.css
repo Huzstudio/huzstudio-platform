@@ -1,0 +1,373 @@
+.selection,
+.reach {
+  background: white;
+  color: var(--ink);
+  overflow: hidden;
+}
+.selection {
+  text-align: center;
+  padding: clamp(54px, 6vw, 94px) 0 118px;
+}
+.selection h2 {
+  max-width: 93%;
+  margin: auto;
+}
+.fan {
+  --w: clamp(214px, 18vw, 340px);
+  height: calc(var(--w) * 1.48);
+  position: relative;
+  margin: 60px auto 30px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.fanCard {
+  position: absolute;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 0.78;
+  top: 0;
+  transform: translate(-50%, 0) rotate(calc(var(--offset) * 12deg))
+    translateY(calc(var(--dist) * -19%)) scale(calc(1 - var(--dist) * 0.065));
+  transform-origin: 50% 380%;
+  transition:
+    visibility 0.55s,
+    transform 0.55s cubic-bezier(0.21, 0.78, 0.21, 1);
+  border-radius: 7%;
+  box-shadow: 0 14px 35px #19142e24;
+  container-type: inline-size;
+}
+.fanCard {
+  background: white;
+  color: white;
+}
+.fanCard > a,
+.fanCard > button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  overflow: hidden;
+  transition: translate 0.24s;
+}
+.fanCard button:hover {
+  translate: 0 -10px;
+}
+.fanCard :is(a, button) > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fanCard span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 23% 8% 7%;
+  text-align: left;
+  font-size: 8cqw;
+  letter-spacing: -0.04em;
+  font-weight: 550;
+  background: linear-gradient(transparent, #0009);
+}
+.fanCard img {
+  transition: scale 0.45s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fanCard a:hover img {
+    scale: 1.045;
+  }
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  width: 91%;
+  margin: auto;
+}
+.caption div {
+  width: min(480px, 55%);
+  min-height: 92px;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+.caption a {
+  color: #b3370b;
+  justify-self: center;
+}
+.caption button {
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ddd;
+  background: white;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.caption button:first-child svg {
+  transform: rotate(180deg);
+}
+.caption button:hover {
+  background: #fff2ec;
+  color: #c43b04;
+  transform: scale(1.07);
+}
+.paper {
+  position: relative;
+  background: white;
+  border-radius: 36px 36px 0 0;
+  margin-top: -36px;
+}
+#updates {
+  border: 0;
+}
+.photo {
+  aspect-ratio: 1.8;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #eee;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.paper .posts small {
+  font:
+    13px Code,
+    monospace;
+}
+.paper .posts span,
+.tools b,
+.questions a {
+  color: #b3370b;
+}
+.tools {
+  max-width: 1240px;
+  padding-bottom: var(--space);
+}
+.tools h2 {
+  text-align: center;
+}
+.tools > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+.tools a {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #cecdc8;
+  border-radius: 22px;
+  padding: clamp(20px, 2.1vw, 34px);
+  transition: background 0.25s;
+}
+.tools a:hover {
+  background: #fafafa;
+}
+.tools p {
+  font-size: 16px;
+  margin: 15px 0 34px;
+}
+.tools b {
+  border-top: 1px solid #ccc;
+  padding-top: 18px;
+  font-weight: 500;
+  margin-top: auto;
+}
+.toolArt {
+  display: flex;
+  align-items: center;
+  height: 92px;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.toolArt img {
+  width: 58px;
+  border-radius: 13px;
+  box-shadow: 0 5px 12px #0001;
+}
+.toolArt code {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+  font:
+    16px Code,
+    monospace;
+}
+.toolArt div {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+}
+.toolArt i {
+  width: clamp(4px, 0.6vw, 10px);
+  background: #4c65de;
+  border-radius: 3px;
+  transform-origin: bottom;
+  transition: transform 0.3s;
+}
+.tools a:hover i:nth-child(odd) {
+  transform: scaleY(0.65);
+}
+.tools a:hover i:nth-child(even) {
+  transform: scaleY(1.3);
+}
+.questions {
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: 7%;
+  padding-block: var(--space);
+}
+.questions details {
+  border-top: 1px solid #969691;
+}
+.questions details:last-child {
+  border-bottom: 1px solid #969691;
+}
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  font-size: clamp(19px, 1.6vw, 24px);
+  letter-spacing: -0.025em;
+  list-style: none;
+  padding: 24px 0;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary:after {
+  content: "+";
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 300;
+}
+.questions details[open] summary:after {
+  content: "−";
+  color: var(--accent);
+}
+.questions p {
+  padding: 0 6% 26px 0;
+  line-height: 1.6;
+}
+.reach .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 48px 0;
+}
+.reach svg {
+  overflow: visible;
+  width: 115%;
+  margin-left: -12%;
+}
+.reach p {
+  color: var(--muted);
+  margin: 20px 0 30px;
+  max-width: 420px;
+}
+.reach .action {
+  color: white;
+  background: var(--ink);
+  padding: 14px 24px;
+}
+.reach .action:hover {
+  background: #c53d09;
+}
+@media (max-width: 850px) {
+  .tools > div,
+  .questions {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .tools,
+  .questions {
+    max-width: 600px;
+  }
+  .toolArt {
+    margin-bottom: 15px;
+  }
+  .reach .wrap {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 44px 0 60px;
+    text-align: center;
+  }
+  .reach svg {
+    overflow: visible;
+    width: min(90%, 390px);
+    margin: -26px auto 0 -8%;
+  }
+  .reach p {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 600px) {
+  .caption {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .caption button {
+    width: 40px;
+    height: 40px;
+  }
+  .caption div {
+    width: calc(100% - 100px);
+    min-height: 148px;
+  }
+  .fan {
+    --w: min(56vw, 226px);
+    margin: 40px auto 5px;
+  }
+  .selection {
+    padding-bottom: 78px;
+  }
+  .paper {
+    border-radius: 24px 24px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reach circle {
+    animation: none;
+  }
+  .fanCard,
+  .fanCard button,
+  .toolArt i,
+  .photo img {
+    transition: none;
+  }
+}
+.fanCard[data-side="right"] span {
+  text-align: right;
+}
+.caption {
+  position: relative;
+  z-index: 8;
+}
+@media (max-width: 1100px) {
+  .fan {
+    margin-bottom: 70px;
+  }
+}
+@media (max-width: 600px) {
+  .fan {
+    margin-bottom: 10px;
+  }
+}
