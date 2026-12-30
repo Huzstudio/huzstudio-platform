@@ -1,3 +1,4 @@
+import { alternates } from "../../../seo";
 import { content } from "../../../content";
 import { notFound } from "next/navigation";
 import { type Lang } from "../../../copy";
@@ -12,7 +13,9 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/products/[name]">) {
   const { lang, name } = await params,
     i = products.findIndex((p) => p[0] === name);
+  if (i < 0) notFound();
   return {
+    alternates: alternates(lang, "/products/" + name),
     title:
       (await content(lang as Lang)).site.names[name] +
       " — " +

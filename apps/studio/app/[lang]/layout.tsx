@@ -1,3 +1,4 @@
+import { languages } from "../seo";
 import { Motion } from "../motion";
 import { notFound } from "next/navigation";
 import "../style.css";
@@ -21,14 +22,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">) {
 }
 export const dynamic = "force-dynamic";
 export function generateStaticParams() {
-  return ["en", "tr", "ru"].map((lang) => ({ lang }));
+  return languages.map((lang) => ({ lang }));
 }
 export default async function Layout({
   children,
   params,
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
-  if (!["en", "tr", "ru"].includes(lang)) notFound();
+  if (!languages.includes(lang as Lang)) notFound();
   const { copy, site, images, links, pages, discovery, menu } = await content(
     lang as Lang,
   );

@@ -1,3 +1,4 @@
+import { alternates, sections } from "../../seo";
 import { content } from "../../content";
 import { notFound } from "next/navigation";
 import { copy, type Lang } from "../../copy";
@@ -5,14 +6,6 @@ import { slugs } from "../../notes";
 import { products } from "../../products";
 import { CopyButton, Directory, Install, Letter } from "../../page-controls";
 
-const sections = [
-  "developers",
-  "resources",
-  "company",
-  "contact",
-  "updates",
-  "faq",
-];
 export function generateStaticParams() {
   return sections.map((section) => ({ section }));
 }
@@ -26,12 +19,23 @@ async function title(lang: Lang, section: string) {
 type Props = PageProps<"/[lang]/[section]">;
 export async function generateMetadata({ params }: Props) {
   const { lang, section } = await params;
-  if (!Object.hasOwn(copy, lang)) notFound();
+  if (!Object.hasOwn(copy, lang) || !sections.includes(section)) notFound();
+  const { pages, copy: c, discovery, site } = await content(lang as Lang);
+  const descriptions: Record<string, string> = {
+    developers: [pages.dev, c.opensource, c.source].join(" · "),
+    resources: pages.library,
+    company: pages.company + " — " + pages.work,
+    contact: pages.topics.join(" · "),
+    updates: c.latest + " — " + c.dineUpdate,
+    faq: discovery.faq + " — " + pages.faqGroups.join(", "),
+  };
   return {
+    alternates: alternates(lang, "/" + section),
+    description: descriptions[section],
     title:
       (await title(lang as Lang, section)) +
       " — " +
-      (await content(lang as Lang)).site.brand,
+      site.brand,
   };
 }
 export default async function Page({ params }: Props) {

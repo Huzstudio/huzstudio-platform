@@ -1,9 +1,14 @@
+import { alternates, structuredData } from "../seo";
 import { content } from "../content";
 import { notFound } from "next/navigation";
 import { Hero } from "../home";
 import { type Lang } from "../copy";
 import { slugs } from "../notes";
 import { Gallery } from "../discover";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">) {
+  return { alternates: alternates((await params).lang) };
+}
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Lang,
@@ -160,6 +165,12 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           ))}
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: structuredData(site.brand, images["/huzstudio.png"], links.github),
+        }}
+      />
     </main>
   );
 }

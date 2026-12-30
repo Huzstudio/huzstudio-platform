@@ -1,3 +1,4 @@
+import { alternates } from "../../../seo";
 import { content } from "../../../content";
 import { notFound } from "next/navigation";
 import { slugs } from "../../../notes";
@@ -15,10 +16,16 @@ export async function generateMetadata({
   const post = posts.find((x) => x.slug === slug);
   if (post)
     return {
+      alternates: alternates(lang, "/blog/" + slug, false),
       title: post.title + " — " + site.brand,
       description: post.body.slice(0, 160),
     };
-  return { title: n?.[0] + " — " + site.brand, description: n?.[1] };
+  if (!n) notFound();
+  return {
+    alternates: alternates(lang, "/blog/" + slug),
+    title: n[0] + " — " + site.brand,
+    description: n[1],
+  };
 }
 export default async function Page({
   params,

@@ -1,3 +1,4 @@
+import { alternates } from "../../seo";
 import { content } from "../../content";
 import { copy, type Lang } from "../../copy";
 import { products } from "../../products";
@@ -8,7 +9,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/products">) {
   const lang = (await params).lang as Lang;
-  return { title: (await content(lang)).copy.collection };
+  const { copy, site } = await content(lang);
+  return {
+    title: copy.collection,
+    description: copy.collection + " — " + products.map(([name]) => site.names[name]).join(", "),
+    alternates: alternates(lang, "/products"),
+  };
 }
 export default async function Products({
   params,
