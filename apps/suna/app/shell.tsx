@@ -166,9 +166,37 @@ export function DocsTheme({ children }: { children: ReactNode }) {
   return <ThemeProvider {...docsTheme}>{children}</ThemeProvider>;
 }
 
-const npmDownloadsUrl =
-  "https://api.npmjs.org/downloads/point/last-month/@huzstudio%2Fsuna-ui";
-const compactDownloads = new Intl.NumberFormat("en", { notation: "compact" });
+const sunaPackages = ["suna-ui", "suna-themes", "suna-icons", "suna-tokens"];
+
+// All four packages first appeared on npm on 2026-12-24 (UTC).
+const firstRelease = Date.UTC(2026, 11, 24);
+const day = 86_400_000;
+
+function downloadPeriods(now: number) {
+  const today = Math.floor(now / day) * day;
+  const date = (time: number) => new Date(time).toISOString().slice(0, 10);
+  const periods: string[] = [];
+  // Use disjoint annual windows through the last complete UTC day.
+  for (let start = firstRelease; start < today; start += 365 * day) {
+    const end = Math.min(start + 365 * day, today) - day;
+    periods.push(`${date(start)}:${date(end)}`);
+  }
+  return periods;
+}
+
+async function getDownloads(name: string, period: string, signal: AbortSignal) {
+  const response = await fetch(
+    `https://api.npmjs.org/downloads/point/${period}/@huzstudio%2F${name}`,
+    { signal },
+  );
+  if (!response.ok) throw new Error("npm download count unavailable");
+  const { downloads }: { downloads?: unknown } = await response.json();
+  if (typeof downloads !== "number" || !Number.isSafeInteger(downloads) || downloads < 0) {
+    throw new Error("Invalid npm download count");
+  }
+  return downloads;
+}
+
 const fullDownloads = new Intl.NumberFormat("en");
 
 function GitHubLink() {
@@ -178,18 +206,12 @@ function GitHubLink() {
     const controller = new AbortController();
     async function loadDownloads() {
       try {
-        const response = await fetch(npmDownloadsUrl, {
-          signal: controller.signal,
-        });
-        if (!response.ok) return;
-        const data: { downloads?: unknown } = await response.json();
-        if (
-          typeof data.downloads === "number" &&
-          Number.isSafeInteger(data.downloads) &&
-          data.downloads >= 0
-        ) {
-          setDownloads(data.downloads);
-        }
+        const counts = await Promise.all(
+          downloadPeriods(Date.now()).flatMap((period) =>
+            sunaPackages.map((name) => getDownloads(name, period, controller.signal)),
+          ),
+        );
+        setDownloads(counts.reduce((total, count) => total + count, 0));
       } catch {
         // Keep the GitHub link usable when the npm counter is unavailable.
       }
@@ -201,7 +223,7 @@ function GitHubLink() {
   const detail =
     downloads === null
       ? "npm download count unavailable"
-      : `${fullDownloads.format(downloads)} npm downloads in the last month`;
+      : `${fullDownloads.format(downloads)} all-time npm downloads across all versions of Suna UI, Themes, Icons and Tokens`;
 
   return (
     <a
@@ -212,7 +234,7 @@ function GitHubLink() {
     >
       <LogoGithubIcon size={22} variant="filled" aria-hidden="true" />
       <span aria-hidden="true">
-        {downloads === null ? "—" : compactDownloads.format(downloads)}
+        {downloads === null ? "—" : fullDownloads.format(downloads)}
       </span>
     </a>
   );
