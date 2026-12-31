@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@huzstudio/suna-charts':
+        specifier: link:.suna-source/packages/suna-charts
+        version: link:.suna-source/packages/suna-charts
       '@huzstudio/suna-icons':
         specifier: link:.suna-source/packages/suna-icons
         version: link:.suna-source/packages/suna-icons

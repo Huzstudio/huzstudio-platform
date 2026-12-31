@@ -14,6 +14,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
+    "@huzstudio/suna-charts": "link:.suna-source/packages/suna-charts",
     "@huzstudio/suna-icons": "link:.suna-source/packages/suna-icons",
     "@huzstudio/suna-themes": "link:.suna-source/packages/suna-themes",
     "@huzstudio/suna-tokens": "link:.suna-source/packages/suna-tokens",

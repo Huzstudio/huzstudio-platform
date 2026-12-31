@@ -166,9 +166,9 @@ export function DocsTheme({ children }: { children: ReactNode }) {
   return <ThemeProvider {...docsTheme}>{children}</ThemeProvider>;
 }
 
-const sunaPackages = ["suna-ui", "suna-themes", "suna-icons", "suna-tokens"];
+const sunaPackages = ["suna-ui", "suna-themes", "suna-icons", "suna-tokens", "suna-charts"];
 
-// All four packages first appeared on npm on 2026-12-24 (UTC).
+// The first Suna packages appeared on npm on 2026-12-24 (UTC).
 const firstRelease = Date.UTC(2026, 11, 24);
 const day = 86_400_000;
 
@@ -189,6 +189,7 @@ async function getDownloads(name: string, period: string, signal: AbortSignal) {
     `https://api.npmjs.org/downloads/point/${period}/@huzstudio%2F${name}`,
     { signal },
   );
+  if (response.status === 404 && name === "suna-charts") return 0;
   if (!response.ok) throw new Error("npm download count unavailable");
   const { downloads }: { downloads?: unknown } = await response.json();
   if (typeof downloads !== "number" || !Number.isSafeInteger(downloads) || downloads < 0) {
@@ -223,7 +224,7 @@ function GitHubLink() {
   const detail =
     downloads === null
       ? "npm download count unavailable"
-      : `${fullDownloads.format(downloads)} all-time npm downloads across all versions of Suna UI, Themes, Icons and Tokens`;
+      : `${fullDownloads.format(downloads)} all-time npm downloads across all versions of Suna UI, Themes, Icons, Tokens and Charts`;
 
   return (
     <a

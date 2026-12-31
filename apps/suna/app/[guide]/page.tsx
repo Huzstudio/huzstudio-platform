@@ -78,10 +78,10 @@ export function PaymentForm() {
                 if your application or a component example imports icons.
               </p>
               <Snippet language="shellscript" code="npm install @huzstudio/suna-icons" />
-              <p>To install all four Suna packages, including icons, in one command:</p>
+              <p>To install all five Suna packages, including icons and charts, in one command:</p>
               <Snippet
                 language="shellscript"
-                code="npm install @huzstudio/suna-ui @huzstudio/suna-themes @huzstudio/suna-tokens @huzstudio/suna-icons"
+                code="npm install @huzstudio/suna-ui @huzstudio/suna-themes @huzstudio/suna-tokens @huzstudio/suna-icons @huzstudio/suna-charts"
               />
             </>,
           ],
@@ -171,7 +171,7 @@ export function PaymentForm() {
     <Article
       group="Getting Started"
       title="Architecture"
-      summary="Four npm packages connect shared design decisions to product interfaces."
+      summary="Five npm packages connect shared design decisions to product interfaces."
       sections={[
         [
           "Tokens and themes",
@@ -199,6 +199,10 @@ export function PaymentForm() {
             exposes the <Link href="/components">component catalog</Link> and TypeScript types. In
             apps using React Server Components, define interactive handlers in client components.
           </p>,
+        ],
+        [
+          "Charts",
+          <p>Use <Link href="/charts">Suna Charts</Link> for SVG data visualization. Load its stylesheet after the token and theme styles. Charts can run independently of the UI and icon packages.</p>,
         ],
         [
           "Granular imports",

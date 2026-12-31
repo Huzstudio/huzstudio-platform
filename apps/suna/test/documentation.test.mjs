@@ -75,3 +75,12 @@ test("0.2.0 examples and language guidance are exported", () => {
   assert.match(read("../out/components/data-table/index.html"), /id="filters-and-columns"/);
   assert.match(read("../out/localization/index.html"), /SunaLocaleProvider/);
 });
+
+test("Charts includes all examples and the install guide", () => {
+  const html = read("../out/charts/index.html");
+  for(const name of ["LineChart","AreaChart","BarChart","Sparkline","Heatmap","DonutChart","Candlestick","RadarChart","ChartLegend"]) {
+    assert.ok(html.includes('id="'+name.toLowerCase()+'"'), name);
+  }
+  assert.equal(html.match(/role="slider"/g)?.length,8);
+  assert.ok(read("../out/installation/index.html").includes("@huzstudio/suna-charts"));
+});

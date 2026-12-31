@@ -1,0 +1,18 @@
+.plot {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(12px, 3vw, 24px);
+  margin-block: 16px 8px;
+  min-width: 0;
+  color: var(--ink);
+}
+.plot :global(.suna-chart-legend) {
+  margin-top: 12px;
+}
+.source summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  padding-block: 8px;
+  width: fit-content;
+}

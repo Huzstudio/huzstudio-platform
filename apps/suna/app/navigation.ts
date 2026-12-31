@@ -39,13 +39,16 @@ export const groups = componentGroups.map(({ title, items }) => ({
   title,
   items: items.filter(({ href }) => !href.includes("#")),
 }));
+export const chartNames = ["LineChart", "AreaChart", "BarChart", "DonutChart", "Sparkline", "Heatmap", "Candlestick", "RadarChart", "ChartLegend"] as const;
+const charts = { title: "Charts", href: "/charts" };
 export const sidebarGroups = [
-  { title: "Getting Started", items: guides },
+  { title: "Getting Started", items: [...guides, charts] },
   { title: "Foundations", items: foundations },
 ];
 export const sidebarComponentGroups = componentGroups;
 export const index = [
-  ...[...guides, changelog].map((item) => ({ ...item, section: "Getting Started" })),
+  ...chartNames.map((title) => ({title, href: "/charts#" + slug(title), section: "Charts"})),
+  ...[...guides, charts, changelog].map((item) => ({ ...item, section: "Getting Started" })),
   ...foundations.map((item) => ({ ...item, section: "Foundations" })),
   ...[
     ["PhoneInput", "input"], ["TimePicker", "input"], ["MultiSelect", "select"], ["FileDropzone", "input"],
