@@ -14,6 +14,7 @@ import {
   SearchIcon,
   ArrowRightIcon,
 } from "@huzstudio/suna-icons";
+import { blockGroups } from "./blocks/catalog";
 import { changelog, index, sidebarGroups, sidebarComponentGroups } from "./navigation";
 import { docsTheme } from "./theme";
 
@@ -47,6 +48,7 @@ function SideLinks({
   currentHref: string;
   close?: () => void;
 }) {
+  const isBlocks = path === "/blocks" || path.startsWith("/blocks/");
   function renderItems(items: readonly { title: string; href: string }[]) {
     return (
       <ul>
@@ -73,13 +75,13 @@ function SideLinks({
 
   return (
     <nav className="rail-links" aria-label="Documentation pages">
-      {sidebarGroups.map(({ title, items }) => (
+      {(isBlocks ? blockGroups : sidebarGroups).map(({ title, items }) => (
         <section className="rail-group" key={title}>
           <h2>{title}</h2>
           {renderItems(items)}
         </section>
       ))}
-      <section className="rail-group">
+      {!isBlocks && (<section className="rail-group">
         <h2>Components</h2>
         {sidebarComponentGroups.map(({ title, items }) => (
           <section className="rail-category" key={title}>
@@ -87,7 +89,7 @@ function SideLinks({
             {renderItems(items)}
           </section>
         ))}
-      </section>
+      </section>)}
     </nav>
   );
 }
@@ -292,6 +294,7 @@ export function Shell() {
     ["Foundations", "/foundations"],
     ["Components", "/components"],
     [changelog.title, changelog.href],
+    ["Blocks", "/blocks"],
   ];
   const current = nav.find(([, href]) => href !== "/" && path.startsWith(href))?.[0] ?? "Overview";
   return (

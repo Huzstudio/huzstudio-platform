@@ -5,12 +5,16 @@ import { Contents } from "./controls";
 import { slug } from "./navigation";
 
 export function Article({
+  fullWidth = false,
+  parentHref,
   group,
   title,
   summary,
   sections,
   next,
 }: {
+  fullWidth?: boolean;
+  parentHref?: string;
   group: string;
   title: string;
   summary: string;
@@ -20,10 +24,10 @@ export function Article({
   const parent =
     group === "Getting Started" ? "/" : group === "Design System" ? "/" : "/components";
   return (
-    <main id="content" tabIndex={-1}>
+    <main id="content" className={fullWidth ? "full-width" : undefined} tabIndex={-1}>
       <article>
         <div className="crumb">
-          <Link href={parent}>{group}</Link>
+          <Link href={parentHref ?? parent}>{group}</Link>
           <ChevronForwardIcon size={14} />
           <span>{title}</span>
         </div>
@@ -42,7 +46,7 @@ export function Article({
           </Link>
         )}
       </article>
-      <Contents titles={sections.map(([s]) => s)} />
+      {!fullWidth && <Contents titles={sections.map(([s]) => s)} />}
     </main>
   );
 }

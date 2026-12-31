@@ -94,7 +94,7 @@ export function PaymentForm() {
               </p>
               <Snippet
                 code={
-                  'import "@huzstudio/suna-tokens/tokens.css";\nimport "@huzstudio/suna-themes/theme.css";\nimport "@huzstudio/suna-ui/styles.css";'
+                  'import "@huzstudio/suna-tokens/tokens.css";\nimport "@huzstudio/suna-themes/theme.css";\nimport "@huzstudio/suna-ui/styles.css";\nimport "@huzstudio/suna-charts/styles.css";'
                 }
               />
               <p>

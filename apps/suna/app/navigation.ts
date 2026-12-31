@@ -1,3 +1,4 @@
+import { blocks, introduction } from "./blocks/catalog";
 import catalog from "./catalog.json";
 
 export const componentCount = catalog.length;
@@ -47,6 +48,7 @@ export const sidebarGroups = [
 ];
 export const sidebarComponentGroups = componentGroups;
 export const index = [
+  ...[introduction, ...blocks].map(item => ({ ...item, section: "Blocks" })),
   ...chartNames.map((title) => ({title, href: "/charts#" + slug(title), section: "Charts"})),
   ...[...guides, charts, changelog].map((item) => ({ ...item, section: "Getting Started" })),
   ...foundations.map((item) => ({ ...item, section: "Foundations" })),

@@ -265,6 +265,14 @@ body {
   margin-left: var(--side);
   outline: none;
 }
+#content.full-width {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+}
+#content.full-width .lead,
+#content.full-width .part > p {
+  max-width: none;
+}
 article {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -827,5 +835,20 @@ body:has(dialog[open]) {
   to {
     opacity: 0;
     transform: translateY(6px) scale(0.98);
+  }
+}
+
+@media print {
+  body:has(.sb-print) > :not(#content),
+  #content:has(.sb-print) > article > :not(.part:has(.sb-print)),
+  #content .part:has(.sb-print) > h2 {
+    display: none;
+  }
+  #content:has(.sb-print),
+  #content .part:has(.sb-print) {
+    display: block;
+    border: none;
+    margin: 0;
+    padding: 0;
   }
 }
