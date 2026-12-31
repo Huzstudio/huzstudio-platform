@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { notFound } from "next/navigation";
 import "@huzstudio/suna-charts/styles.css";
 import { Article } from "../../article";
+import Link from "next/link";
 import { Snippet } from "../../snippet";
 import { blocks } from "../catalog";
 import { Preview, SourceTabs } from "../preview";
@@ -49,9 +50,10 @@ export default async function BlockPage({ params }: Props) {
             css={<Snippet code={css} language="css" />}
             setup={
               <>
+                <p>With the <Link href="/installation/#suna-cli">Suna CLI</Link> installed, add this block to your project.</p>
+                <Snippet code={`npx --no-install suna add block:${id}`} language="shellscript" />
                 <p>
-                  Install the packages for this block in a React 19.3.1 or later
-                  project.
+                  For manual setup, install these packages in a React 19.3.1 or later project.
                 </p>
                 <Snippet code={install} language="shellscript" />
                 <p>Import the global styles in your application entry file.</p>

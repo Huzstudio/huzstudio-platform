@@ -86,6 +86,16 @@ export function PaymentForm() {
             </>,
           ],
           [
+            "Suna CLI",
+            <>
+              <p>
+                Use Node.js 22.13+ and React 19.3.1 or later in the React 19 series. Run the following commands from your app directory. The dry run shows which files and dependencies will change.
+              </p>
+              <Snippet language="shellscript" code={"npm install -D @huzstudio/suna\nnpx --no-install suna init --theme system --color purple --dry-run\nnpx --no-install suna init --theme system --color purple\nnpx --no-install suna add button login dashboard"} />
+              <p>Run <code>npx --no-install suna list</code> to explore the catalog. The CLI adds global imports for you. For manual installation, follow the steps below.</p>
+            </>,
+          ],
+          [
             "Global styles",
             <>
               <p>

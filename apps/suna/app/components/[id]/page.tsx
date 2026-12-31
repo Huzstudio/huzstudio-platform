@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { Article } from "../../article";
+import Link from "next/link";
 import { Snippet } from "../../snippet";
 import catalog from "../../catalog.json";
 import { componentsByPage, componentSectionLinks } from "../../navigation";
@@ -216,6 +217,8 @@ export default async function ComponentPage({ params }: Props) {
   sections.push(["Imports", <>
     <p>With the shared theme loaded, use these entries for a standalone {c.name}.</p>
     {importSnippet(c)}
+    <p>With the <Link href="/installation/#suna-cli">Suna CLI</Link> installed, run this command in your app.</p>
+    <Snippet language="shellscript" code={`npx --no-install suna add ui:${c.id}`} />
   </>]);
   for (const component of componentsByPage.get(id) ?? []) {
     sections.push([component.name, <>
@@ -227,6 +230,8 @@ export default async function ComponentPage({ params }: Props) {
       {propList(component)}
       <h3>Imports</h3>
       {importSnippet(component)}
+      <p>With the <Link href="/installation/#suna-cli">Suna CLI</Link> installed, run this command in your app.</p>
+      <Snippet language="shellscript" code={`npx --no-install suna add ui:${component.id}`} />
     </>]);
   }
   return (
