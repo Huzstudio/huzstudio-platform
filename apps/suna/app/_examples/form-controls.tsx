@@ -3,6 +3,10 @@ import {
   Button,
   Checkbox,
   FileInput,
+  FileDropzone,
+  PhoneInput,
+  TimePicker,
+  MultiSelect,
   Input,
   NumberInput,
   OTPInput,
@@ -162,4 +166,32 @@ export function OTPInputExample() {
 
 export function FileInputExample() {
   return <FileInput aria-label="Choose an image" accept="image/*" />;
+}
+
+export function PhoneInputExample() {
+  return <PhoneInput aria-label="Phone number" name="phone" placeholder="+90 555 010 00 00" />;
+}
+
+export function TimePickerExample() {
+  return <TimePicker aria-label="Meeting time" name="time" min="09:00" max="18:00" step={900} defaultValue="09:15" />;
+}
+
+export function FileDropzoneExample() {
+  return <FileDropzone label="Choose or drop PDF files below" name="receipts" accept=".pdf" multiple />;
+}
+
+export function MultiSelectExample() {
+  return (
+    <MultiSelect
+      name="cities"
+      aria-label="Cities"
+      defaultValue={["34", "35"]}
+      options={[
+        { value: "34", label: "İstanbul" },
+        { value: "32", label: "Isparta" },
+        { value: "06", label: "Ankara" },
+        { value: "35", label: "İzmir" },
+      ]}
+    />
+  );
 }

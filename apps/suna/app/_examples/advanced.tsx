@@ -366,3 +366,26 @@ export function DataTableExample() {
     </Stack>
   );
 }
+
+export function DataTableFiltersExample() {
+  return (
+    <DataTable
+      caption="Orders by city"
+      scrollLabel="Orders"
+      locale="tr-TR"
+      columnChooser
+      pinFirstColumn
+      getRowId={(row) => row.id}
+      data={[
+        { id: "A1", city: "İstanbul", status: "Paid" },
+        { id: "A2", city: "Isparta", status: "Pending" },
+        { id: "A3", city: "Ankara", status: "Paid" },
+      ]}
+      columns={[
+        { id: "id", header: "Order", cell: (row) => row.id, hideable: false },
+        { id: "city", header: "City", cell: (row) => row.city, filter: { value: (row) => row.city } },
+        { id: "status", header: "Status", cell: (row) => row.status, sort: { value: (row) => row.status } },
+      ]}
+    />
+  );
+}

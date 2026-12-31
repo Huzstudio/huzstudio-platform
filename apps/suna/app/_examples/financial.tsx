@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import {
   Amount,
   BalanceDisplay,
@@ -37,8 +38,13 @@ export function TransactionStatusExample() {
 }
 
 export function CurrencyInputExample() {
+  const [minor, setMinor] = useState<string | null>("1250");
   return (
-    <CurrencyInput aria-label="Amount" currency="USD" defaultValue="24.50" />
+    <div>
+      <CurrencyInput aria-label="Amount" currency="TRY" locale="tr-TR"
+        defaultValue="12,50" onMinorValueChange={setMinor} />
+      <p><output>{minor === null ? "Enter a valid amount" : minor + " kuruş"}</output></p>
+    </div>
   );
 }
 

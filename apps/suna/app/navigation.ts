@@ -5,6 +5,7 @@ export const guides = [
   { title: "Introduction", href: "/" },
   { title: "Installation", href: "/installation" },
   { title: "Quick Start", href: "/quick-start" },
+  { title: "Localization", href: "/localization" },
   { title: "Architecture", href: "/architecture" },
 ];
 export const changelog = { title: "Changelog", href: "/changelog" };
@@ -46,6 +47,9 @@ export const sidebarComponentGroups = componentGroups;
 export const index = [
   ...[...guides, changelog].map((item) => ({ ...item, section: "Getting Started" })),
   ...foundations.map((item) => ({ ...item, section: "Foundations" })),
+  ...[
+    ["PhoneInput", "input"], ["TimePicker", "input"], ["MultiSelect", "select"], ["FileDropzone", "input"],
+  ].map(([title, page]) => ({ title, section: "Form Controls", href: "/components/" + page + "#" + slug(title) })),
   ...catalog.map((c) => ({
     title: c.name,
     href: componentSectionLinks.get(c.id) ?? "/components/" + c.id,

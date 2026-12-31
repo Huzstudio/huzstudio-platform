@@ -15,6 +15,33 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Guide({ params }: Props) {
   const { guide } = await params;
+  if (guide === "localization")
+    return (
+      <Article group="Getting Started" title="Localization"
+        summary="Choose English or Turkish interface text for a page or a single section."
+        sections={[
+          ["Set the language", <>
+            <p>Set the HTML language for assistive technology. Wrap your controls in <code>SunaLocaleProvider</code> to translate built-in messages. Without a provider the default is English.</p>
+            <Snippet code={`import { SunaLocaleProvider, PasswordInput, PaymentStatus, DatePicker } from "@huzstudio/suna-ui";
+
+export function PaymentForm() {
+  return (
+    <SunaLocaleProvider locale="tr-TR">
+      <section lang="tr">
+        <PasswordInput aria-label="Şifre" />
+        <DatePicker locale="tr-TR" />
+        <PaymentStatus status="Captured" />
+      </section>
+    </SunaLocaleProvider>
+  );
+}`} />
+          </>],
+          ["Labels and announcements", <p>Explicit labels override the nearest provider. Calendar navigation, date pickers, password visibility, command search, combobox results, table controls, dialog and drawer close buttons, copy feedback, code samples and financial status labels use the provider. Supply your own field labels, pagination labels and application text. Native file and time controls follow browser settings.</p>],
+          ["Numbers and dates", <p>Pass a formatting locale directly to dates and amounts. For <Link href="/components/input#currencyinput">CurrencyInput</Link>, choose the parsing locale explicitly. Turkish uses a decimal comma. Pass ungrouped text to avoid ambiguous separators.</p>],
+          ["Search and sorting", <p>Combobox and table filters respect dotted and dotless Turkish I. DataTable uses the provider language for comparisons unless you pass its own locale. Server filtering and sorting use your application’s rules.</p>],
+        ]}
+      />
+    );
   if (guide === "installation")
     return (
       <Article

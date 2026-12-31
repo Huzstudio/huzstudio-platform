@@ -64,3 +64,14 @@ test("authored examples render their public components", () => {
     }
   }
 });
+
+test("0.2.0 examples and language guidance are exported", () => {
+  const input = read("../out/components/input/index.html");
+  for (const name of ["PhoneInput", "TimePicker", "FileDropzone"]) {
+    assert.ok(input.includes('id="' + name.toLowerCase() + '"'), name);
+  }
+  assert.match(input, /onMinorValueChange/);
+  assert.match(read("../out/components/select/index.html"), /id="multiselect"/);
+  assert.match(read("../out/components/data-table/index.html"), /id="filters-and-columns"/);
+  assert.match(read("../out/localization/index.html"), /SunaLocaleProvider/);
+});

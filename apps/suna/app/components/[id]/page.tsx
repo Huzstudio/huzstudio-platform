@@ -181,8 +181,26 @@ export default async function ComponentPage({ params }: Props) {
   if (id === "tabs") {
     sections.push(["Controlled", componentExample(c, "TabsControlled")]);
   }
+  if (id === "data-table") {
+    sections.push(
+      ["Filters and columns", <>
+        <p>Type a city, hide a column or sort by status. Each active filter must match. Use <code>filter.matches</code> for custom matching. Hiding a column preserves its filter.</p>
+        {componentExample(c, "DataTableFilters")}
+      </>],
+      ["Server data", <p>Set <code>filteringMode</code> and <code>sortingMode</code> to <code>"server"</code>. Fetch the next page from <code>onFiltersChange</code> and <code>onSortChange</code>. Supply the resulting rows and committed sort together. Use <code>hiddenColumnIds</code> and <code>onHiddenColumnIdsChange</code> to save column preferences.</p>],
+    );
+  }
+  if (id === "select") {
+    sections.push(["MultiSelect", <>
+      <p>Use an array of values with unique options. Read all selections with <code>formData.getAll("cities")</code>. Set <code>visibleRows</code> to adjust the height. The standalone entry is <code>@huzstudio/suna-ui/select</code>.</p>
+      {componentExample(c, "MultiSelect")}
+    </>]);
+  }
   if (id === "input") {
     sections.push(
+      ["PhoneInput", <><p>The native phone field preserves prefixes and spaces. Validate the number in your application.</p>{componentExample(c, "PhoneInput")}</>],
+      ["TimePicker", <><p>Use local wall time and specify the step in seconds. Both TimePicker and PhoneInput share the input module.</p>{componentExample(c, "TimePicker")}</>],
+      ["FileDropzone", <><p>Use the file-input module for native file selection and drag and drop where supported. Your application handles validation and uploads.</p>{componentExample(c, "FileDropzone")}</>],
       ["Slots", <>
         <p>Use <code>leadingIcon</code> or <code>trailingIcon</code> to place a decorative icon at either end of the field.</p>
         {componentExample(c, "InputSlots")}
@@ -202,6 +220,7 @@ export default async function ComponentPage({ params }: Props) {
   for (const component of componentsByPage.get(id) ?? []) {
     sections.push([component.name, <>
       <p>{component.summary}</p>
+      {component.id === "currency-input" && <p>The optional <code>onMinorValueChange</code> callback reports exact minor units as a string. Empty, incomplete or invalid entries return <code>null</code>. Use ungrouped ASCII digits and a locale-specific decimal separator. The native field keeps the original text. Supported currencies are TRY, EUR, USD, JPY and KWD.</p>}
       {componentExample(component)}
       {component.usage && <p>{component.usage}</p>}
       {component.properties.length > 0 && <h3>Props</h3>}

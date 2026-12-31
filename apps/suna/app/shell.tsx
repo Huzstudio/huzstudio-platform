@@ -240,8 +240,21 @@ function GitHubLink() {
   );
 }
 
-export function Shell() {
+function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  return (
+    <button
+      className="theme-toggle"
+      aria-label="Toggle color theme"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      <SunnyIcon size={21} className="sun" />
+      <MoonIcon size={19} className="moon" />
+    </button>
+  );
+}
+
+export function Shell() {
   const path = usePathname().replace(/\/$/, "") || "/";
   const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => "");
   const currentHref = sidebarAnchors.has(path + hash) ? path + hash : path;
@@ -314,14 +327,7 @@ export function Shell() {
             <kbd aria-hidden="true">⌘ K</kbd>
           </button>
           <GitHubLink />
-          <button
-            className="theme-toggle"
-            aria-label="Toggle color theme"
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          >
-            <SunnyIcon size={21} className="sun" />
-            <MoonIcon size={19} className="moon" />
-          </button>
+          <ThemeToggle />
           <button
             className="compact"
             onClick={(event) => {
